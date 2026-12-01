@@ -397,7 +397,49 @@
             label.append(input, dot, text, count);
             return label;
         }));
+        fitChips();
     }
+
+    // The pills of one row, the most nodes first, and the rest behind a pill
+    // that shows them, so that the bar never takes more than a row of the
+    // map whatever the channels; shown, a pill to fold them again. Those
+    // folded away filter as before.
+    let allChips = false;
+    const moreChip = document.createElement("button");
+    moreChip.type = "button";
+    moreChip.className = "map-filter map-filter-more";
+    moreChip.addEventListener("click", () => {
+        allChips = !allChips;
+        fitChips();
+    });
+    function fitChips() {
+        const chips = [...channelBox.querySelectorAll("label.map-filter")];
+        chips.forEach(chip => { chip.hidden = false; });
+        moreChip.remove();
+        if (chips.length < 2 || channelPanel.classList.contains("is-folded")) return;
+        const row = chips[0].offsetTop;
+        if (allChips) {
+            moreChip.title = "";
+            if (chips.at(-1).offsetTop === row) return;
+            moreChip.textContent = MeshI18n.t("Fewer");
+            channelBox.append(moreChip);
+            return;
+        }
+        moreChip.title = "";
+        if (chips.at(-1).offsetTop === row) return;
+        channelBox.append(moreChip);
+        let hidden = 0;
+        for (let i = chips.length - 1; i > 0; i--) {
+            chips[i].hidden = true;
+            hidden++;
+            moreChip.textContent = MeshI18n.t("+{count} more", {count: formatNumber(hidden)});
+            if (moreChip.offsetTop === row) break;
+        }
+        // Which they are, on hover.
+        moreChip.title = chips.filter(chip => chip.hidden)
+            .map(chip => chip.querySelector("span:not(.map-filter-dot)").textContent).join(", ");
+    }
+    new ResizeObserver(() => fitChips()).observe(document.getElementById("map"));
 
     // A tab for each network, only when both have nodes on the map.
     function renderNetworkTabs(present, perNetwork) {
@@ -536,6 +578,7 @@
         toggle.addEventListener("click", () => {
             folded = !folded;
             set(folded);
+            fitChips();
             if (phone) return;
             try { folded ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch {}
         });

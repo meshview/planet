@@ -115,6 +115,10 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
 .map-filter:has(input:focus-visible) { outline:2px solid var(--mesh-primary); outline-offset:2px; }
 .map-filter-dot { flex-shrink:0; width:9px; height:9px; border-radius:3px; background:var(--chip-color,#6c757d); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); }
 .map-filter small { color:var(--mesh-muted); font-size:12px; font-weight:400; }
+.map-filter[hidden] { display:none; }
+/* The pill that shows the rest, or folds them again: a button, not a filter. */
+.map-filter-more { padding:0 12px; color:var(--mesh-primary); font:inherit; font-size:13px; font-weight:600; }
+.map-filter-more:hover { background:var(--mesh-surface-2); }
 @media(pointer:coarse) { .map-filter { height:34px; border-radius:17px; } }
 @media(max-width:700px) {
     #planet-summary { right:62px; width:auto; max-width:none; }

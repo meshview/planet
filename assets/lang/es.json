@@ -1,4 +1,5 @@
 {
+  "+{count} more": "+{count} más",
   "1 day": "1 día",
   "30 days": "30 días",
   "Add instance": "Añadir instancia",
@@ -24,6 +25,7 @@
   "Country": "País",
   "Every hour this site asks each instance for its version and for the nodes it heard in the latest {days} days.": "Cada hora este sitio pide a cada instancia su versión y los nodos que ha oído en los últimos {days} días.",
   "Every {hours} hours this site asks each instance for its version and for the nodes it heard in the latest {days} days.": "Cada {hours} horas este sitio pide a cada instancia su versión y los nodos que ha oído en los últimos {days} días.",
+  "Fewer": "Menos",
   "Firmware": "Firmware",
   "First seen": "Visto por primera vez",
   "Free software under the AGPL, version 3 or later": "Software libre bajo la AGPL, versión 3 o posterior",
