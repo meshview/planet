@@ -190,10 +190,7 @@ impl Notice {
         let days = self.days.unwrap_or_default();
         let nodes = self.node_count.unwrap_or_default();
         let version = self.version.as_deref().unwrap_or("unknown");
-        let meshview = match self.flavor.as_deref() {
-            Some("rust") => "Meshview Rust",
-            _ => "Meshview",
-        };
+        let meshview = crate::db::meshview_name(self.flavor.as_deref());
         let reason = self
             .last_error
             .as_deref()

@@ -19,11 +19,17 @@ which keep working, and what they answer differently from the original scheme.
 ## Version 1
 
 The documented API is under `/api/v1`: nodes, instances (and adding one),
-their daily history, and the areas an instance can be in. Its addresses and
+their daily history, and the areas an instance can be in. A node and an
+instance say which mesh network they are on, `meshtastic` or `meshcore` (from a
+Meshview Core), and the nodes can be asked for by it: a Meshtastic node has its
+number and a MeshCore one its public key, as `id`. Its addresses and
 the shape of its answers do not change once published; anything that would
 break a client goes into a next version, served beside it.
 
 ## The original addresses
+
+They answer Meshtastic's nodes only, as they always did: their shape is a
+Meshtastic node's.
 
 Before `/api/v1` there was an original scheme, which other sites use. Its
 addresses keep answering in its shapes:

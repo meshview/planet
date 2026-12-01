@@ -26,7 +26,10 @@
 ---
 
 A small application in Meshview's style, to deploy wherever you want: it
-gathers the nodes of the Meshview instances on its list on one map of the world.
+gathers the nodes of the Meshview instances on its list on one map of the world:
+Meshtastic's, from Meshview, and MeshCore's, from
+[Meshview Core](https://github.com/meshview/core), each told apart by its
+network.
 
 Every few hours it asks each listed instance for its version and the nodes it
 heard, keeps what each answered in SQLite, and counts its nodes day by day. An

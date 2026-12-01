@@ -41,8 +41,6 @@
   "It does not answer as a Meshview (`not_meshview`)": "No responde como un Meshview (`not_meshview`)",
   "Its ISO name, the local one.": "Su nombre ISO, el local.",
   "Its address; `https://` is assumed without a scheme.": "Su dirección; sin esquema se supone `https://`.",
-  "Its number as Meshtastic writes it.": "Su número tal como lo escribe Meshtastic.",
-  "Its number.": "Su número.",
   "Latitude in degrees, null without a position.": "Latitud en grados, null si no tiene posición.",
   "Liveness": "Actividad",
   "Longitude in degrees, null without a position.": "Longitud en grados, null si no tiene posición.",
@@ -101,7 +99,6 @@
   "Versions": "Versiones",
   "What is answering": "Qué está respondiendo",
   "What it runs, from its `/version`.": "Qué ejecuta, según su `/version`.",
-  "Which Meshview it is, as its `/version` says: `rust`, or null when it does not say, as the Python one.": "Qué Meshview es, según su `/version`: `rust`, o null cuando no lo dice, como el de Python.",
   "What it runs.": "Qué ejecuta.",
   "What was wrong, for a program: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `rate_limited`, `disabled`, `not_found` or `internal`.": "Qué estaba mal, para un programa: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `rate_limited`, `disabled`, `not_found` o `internal`.",
   "What was wrong, in English, for a person.": "Qué estaba mal, en inglés, para una persona.",
@@ -116,5 +113,12 @@
   "Which build is answering.": "Qué compilación está respondiendo.",
   "Why the latest collection failed; null when it did not.": "Por qué falló la última recogida; null si no falló.",
   "`days` is not a number": "`days` no es un número",
-  "`en` or `es`. Default `en`.": "`en` o `es`. Por defecto, `en`."
+  "`en` or `es`. Default `en`.": "`en` o `es`. Por defecto, `en`.",
+  "A MeshCore node's type: `chat`, `repeater`, `room` or `sensor`; null for a Meshtastic node, whose `role` says what it is.": "El tipo de un nodo MeshCore: `chat`, `repeater`, `room` o `sensor`; null para un nodo Meshtastic, cuyo `role` dice lo que es.",
+  "A Meshtastic node's number; null for a MeshCore node.": "El número de un nodo Meshtastic; null para un nodo MeshCore.",
+  "Only nodes of this mesh network: `meshtastic` or `meshcore`.": "Solo los nodos de esta red mallada: `meshtastic` o `meshcore`.",
+  "The mesh network it is on: `meshtastic` or `meshcore`.": "La red mallada en la que está: `meshtastic` o `meshcore`.",
+  "What tells it apart on its instance: a Meshtastic node's number as Meshtastic writes it, a MeshCore node's public key in hexadecimal.": "Lo que lo distingue en su instancia: el número de un nodo Meshtastic tal como lo escribe Meshtastic, la clave pública de un nodo MeshCore en hexadecimal.",
+  "Which Meshview it is, as its `/version` says: `rust`, `core` for Meshview Core, or null when it does not say, as the Python one.": "Qué Meshview es, según dice su `/version`: `rust`, `core` para Meshview Core, o null cuando no lo dice, como el de Python.",
+  "The mesh network it reads, `meshtastic` or `meshcore`; null until it has been collected.": "La red mallada que lee, `meshtastic` o `meshcore`; null hasta que se recoge por primera vez."
 }

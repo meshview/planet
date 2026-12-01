@@ -15,6 +15,10 @@ CREATE TABLE instance (
     -- Which Meshview it is, as its /version says: `rust`, or null when it
     -- does not say, as the Python one.
     flavor TEXT,
+    -- The mesh network it reads, `meshtastic` or `meshcore`, as its flavor
+    -- said at the latest collection: Meshview Core reads MeshCore. Null until
+    -- it is first collected.
+    network TEXT,
     -- Unix seconds.
     added_at INTEGER NOT NULL,
     last_attempt_at INTEGER,
@@ -30,7 +34,16 @@ CREATE TABLE instance (
 
 CREATE TABLE node (
     instance_id INTEGER NOT NULL REFERENCES instance (id) ON DELETE CASCADE,
-    node_id INTEGER NOT NULL,
+    -- `meshtastic` or `meshcore`, its instance's.
+    network TEXT NOT NULL,
+    -- What tells it apart within its instance: `!` and its number in eight
+    -- hexadecimal digits for a Meshtastic node, its public key in hexadecimal
+    -- for a MeshCore one.
+    node_key TEXT NOT NULL,
+    -- A Meshtastic node's number; null for a MeshCore one.
+    node_id INTEGER,
+    -- A MeshCore node's type: chat, repeater, room or sensor.
+    node_type TEXT,
     long_name TEXT,
     short_name TEXT,
     hw_model TEXT,
@@ -43,7 +56,7 @@ CREATE TABLE node (
     is_mqtt_gateway INTEGER,
     first_seen_us INTEGER,
     last_seen_us INTEGER,
-    PRIMARY KEY (instance_id, node_id)
+    PRIMARY KEY (instance_id, node_key)
 );
 
 CREATE INDEX node_last_seen ON node (last_seen_us);

@@ -7,7 +7,7 @@ use super::error::{ApiError, ErrorBody};
 use super::{AppState, ClientIp, Params, cached, days_back, seen_since_us};
 use crate::areas::{Areas, Language};
 use crate::collector::unix_now;
-use crate::db::{self, InstanceSummary, NodeFilter};
+use crate::db::{self, InstanceSummary, Network, NodeFilter};
 use crate::submit::{self, Rejection, Submission};
 use axum::Json;
 use axum::extract::State;
@@ -35,12 +35,20 @@ pub fn router() -> OpenApiRouter<AppState> {
 /// A node, as one instance sees it.
 #[derive(Debug, Serialize, ToSchema)]
 pub struct Node {
-    /// Its number.
-    #[schema(example = 48915332)]
-    pub node_id: i64,
-    /// Its number as Meshtastic writes it.
+    /// The mesh network it is on: `meshtastic` or `meshcore`.
+    #[schema(example = "meshtastic")]
+    pub network: &'static str,
+    /// What tells it apart on its instance: a Meshtastic node's number as
+    /// Meshtastic writes it, a MeshCore node's public key in hexadecimal.
     #[schema(example = "!02ea6384")]
     pub id: String,
+    /// A Meshtastic node's number; null for a MeshCore node.
+    #[schema(example = 48915332)]
+    pub node_id: Option<i64>,
+    /// A MeshCore node's type: `chat`, `repeater`, `room` or `sensor`; null
+    /// for a Meshtastic node, whose `role` says what it is.
+    #[schema(example = json!(null))]
+    pub node_type: Option<String>,
     #[schema(example = "Modulo Industries")]
     pub long_name: Option<String>,
     #[schema(example = "MI")]
@@ -101,6 +109,7 @@ pub struct Nodes {
         ("region" = Option<String>, Query, description = "Only nodes of instances in this region, ISO 3166-2."),
         ("channel" = Option<String>, Query, description = "Only nodes last heard on this channel."),
         ("instance" = Option<String>, Query, description = "Only nodes of the instance at this URL."),
+        ("network" = Option<String>, Query, description = "Only nodes of this mesh network: `meshtastic` or `meshcore`."),
     ),
     responses(
         (status = 200, description = "The nodes", body = Nodes),
@@ -115,7 +124,15 @@ pub async fn nodes(
 ) -> Result<Response, ApiError> {
     let days = params.days("days_active", 14, 365)?;
     let has_position = params.boolean("has_position")?;
+    let network = match params.text("network") {
+        None => None,
+        Some(name) => Some(
+            Network::from_name(&name)
+                .ok_or_else(|| ApiError::bad_request("network has to be meshtastic or meshcore"))?,
+        ),
+    };
     let filter = NodeFilter {
+        network,
         seen_since_us: 0,
         country: params.code("country"),
         region: params.code("region"),
@@ -137,8 +154,12 @@ pub async fn nodes(
             .into_iter()
             .filter(|row| has_position.is_none_or(|wanted| row.lat.is_some() == wanted))
             .map(|row| Node {
-                id: format!("!{:08x}", row.node_id),
+                network: Network::from_name(&row.network)
+                    .unwrap_or(Network::Meshtastic)
+                    .name(),
+                id: row.node_key,
                 node_id: row.node_id,
+                node_type: row.node_type,
                 long_name: row.long_name,
                 short_name: row.short_name,
                 hw_model: row.hw_model,
@@ -234,10 +255,14 @@ pub struct Instance {
     pub git_revision: Option<String>,
     #[schema(example = "21714da")]
     pub git_revision_short: Option<String>,
-    /// Which Meshview it is, as its `/version` says: `rust`, or null when it
-    /// does not say, as the Python one.
+    /// Which Meshview it is, as its `/version` says: `rust`, `core` for
+    /// Meshview Core, or null when it does not say, as the Python one.
     #[schema(example = "rust")]
     pub flavor: Option<String>,
+    /// The mesh network it reads, `meshtastic` or `meshcore`; null until it
+    /// has been collected.
+    #[schema(example = "meshtastic")]
+    pub network: Option<String>,
     /// The nodes of its latest good collection.
     #[schema(example = 1283)]
     pub node_count: i64,
@@ -281,6 +306,7 @@ impl From<InstanceSummary> for Instance {
             git_revision: i.git_revision,
             git_revision_short: i.git_revision_short,
             flavor: i.flavor,
+            network: i.network,
             node_count: summary.node_count,
             mapped_count: summary.mapped_count,
             trend_30d,

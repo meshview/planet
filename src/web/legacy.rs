@@ -9,7 +9,7 @@ use super::error::ApiError;
 use super::v1::{self, AreaNames, TREND_DAYS, Trend};
 use super::{AppState, Params, cached, days_back, seen_since_us};
 use crate::areas::{Areas, Language};
-use crate::db::{self, NodeFilter};
+use crate::db::{self, Network, NodeFilter};
 use axum::Router;
 use axum::extract::State;
 use axum::http::HeaderMap;
@@ -54,7 +54,9 @@ struct Nodes {
     total_nodes: usize,
 }
 
-/// The nodes with a position, and how many there are with or without one.
+/// The nodes with a position, and how many there are with or without one. Only
+/// Meshtastic's: the shape of this answer is a Meshtastic node's, and those who
+/// read it expect nothing else.
 async fn nodes(
     State(state): State<AppState>,
     params: Params,
@@ -64,6 +66,7 @@ async fn nodes(
     cached(&state, format!("legacy/nodes {days}"), &headers, || async {
         let filter = NodeFilter {
             seen_since_us: seen_since_us(days),
+            network: Some(Network::Meshtastic),
             ..NodeFilter::default()
         };
         let rows = db::nodes(&state.pool, &filter).await?;
@@ -73,7 +76,7 @@ async fn nodes(
         let nodes = rows
             .into_iter()
             .filter_map(|row| {
-                let (lat, lon) = (row.lat?, row.lon?);
+                let (lat, lon, node_id) = (row.lat?, row.lon?, row.node_id?);
                 let source_name = names
                     .entry((row.country.clone(), row.region.clone()))
                     .or_insert_with(|| {
@@ -82,7 +85,7 @@ async fn nodes(
                     .clone();
                 Some(Node {
                     source_url: row.instance_url,
-                    node_id: row.node_id,
+                    node_id,
                     lat,
                     lon,
                     source_name,

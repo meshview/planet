@@ -145,6 +145,60 @@ async fn nodes_in_both_shapes() {
 }
 
 #[tokio::test]
+async fn meshcore_nodes_come_from_meshview_core() {
+    let app = app().await;
+    let galiza = Instance::start(Kind::Rust, 10).await;
+    let core = Instance::start(Kind::Core, 10).await;
+    app.add(&galiza.url, "ES", Some("ES-GA")).await;
+    app.add(&core.url, "ES", Some("ES-GA")).await;
+
+    // Every page read, four at a time: the ten, eight heard lately.
+    let all = app.get("/api/v1/nodes").await.json();
+    assert_eq!(all["total"], 16);
+    let meshcore = app.get("/api/v1/nodes?network=meshcore").await.json();
+    assert_eq!(meshcore["total"], 8);
+    let first = &meshcore["nodes"][0];
+    assert_eq!(first["network"], "meshcore");
+    assert_eq!(first["id"], format!("{:064x}", 0xc14f00));
+    assert_eq!(first["node_id"], serde_json::Value::Null);
+    assert_eq!(first["node_type"], "chat");
+    assert_eq!(first["long_name"], "Core 0");
+    assert_eq!(first["lat"], 42.4);
+    assert_eq!(first["is_mqtt_gateway"], true);
+    assert_eq!(meshcore["nodes"][1]["node_type"], "repeater");
+    let meshtastic = app.get("/api/v1/nodes?network=meshtastic").await.json();
+    assert_eq!(meshtastic["total"], 8);
+    assert_eq!(meshtastic["nodes"][0]["network"], "meshtastic");
+    assert_eq!(meshtastic["nodes"][0]["node_type"], serde_json::Value::Null);
+    let bad = app.get("/api/v1/nodes?network=lora").await;
+    assert_eq!(bad.status, StatusCode::BAD_REQUEST);
+
+    // The old shape is a Meshtastic node's: MeshCore's are not in it.
+    let legacy = app.get("/api/nodes").await.json();
+    assert_eq!(legacy["total_nodes"], 8);
+    assert!(
+        legacy["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|node| node["source_url"] == galiza.url.as_str())
+    );
+
+    // The instance says which network it reads.
+    let instances = app.get("/api/v1/instances").await.json();
+    let listed = instances["instances"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|instance| instance["url"] == core.url.as_str())
+        .unwrap()
+        .clone();
+    assert_eq!(listed["flavor"], "core");
+    assert_eq!(listed["network"], "meshcore");
+    assert_eq!(listed["node_count"], 10);
+}
+
+#[tokio::test]
 async fn nodes_can_be_filtered() {
     let app = app().await;
     let galiza = Instance::start(Kind::Rust, 10).await;

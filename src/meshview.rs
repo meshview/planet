@@ -9,8 +9,13 @@
 //! All of them take `days_active` and answer `{"nodes": [...]}` with the same
 //! fields, so `/api/v1/nodes` is tried first and `/api/nodes` when it is not
 //! there.
+//!
+//! Meshview Core, which reads MeshCore rather than Meshtastic, says so in its
+//! `/version` (`flavor: core`), and its nodes are its own: a public key rather
+//! than a number, a name and a type, a position in degrees. They are at
+//! `/api/v1/nodes` too, in pages, all of which are read.
 
-use crate::db::{Node, Version};
+use crate::db::{CORE_FLAVOR, Network, Node, Version};
 use crate::net::{Client, FetchError};
 use serde::Deserialize;
 use serde_json::Value;
@@ -56,6 +61,10 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
             error,
         })?;
     let version = parse_version(&version).map_err(ProbeError::NotMeshview)?;
+    if version.flavor.as_deref() == Some(CORE_FLAVOR) {
+        let nodes = core_nodes(client, base, days_active).await?;
+        return Ok(Snapshot { version, nodes });
+    }
 
     let v1 = format!("{base}/api/v1/nodes?days_active={days_active}");
     let nodes = match client.get(&v1).await {
@@ -88,6 +97,115 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
     };
 
     Ok(Snapshot { version, nodes })
+}
+
+/// The most nodes Meshview Core answers in one page.
+const CORE_PAGE: usize = 5000;
+
+/// The most pages read of one instance: a million nodes, far beyond any mesh,
+/// so that an instance that keeps answering cannot keep the collector there.
+const CORE_PAGES_MAX: usize = 200;
+
+/// Every page of a Meshview Core's nodes.
+async fn core_nodes(
+    client: &Client,
+    base: &str,
+    days_active: u32,
+) -> Result<Vec<Node>, ProbeError> {
+    let mut nodes = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    // On by what each page brings, which may be fewer than asked for, until
+    // the total is reached or a page brings none.
+    let mut offset = 0;
+    for _ in 0..CORE_PAGES_MAX {
+        let url = format!(
+            "{base}/api/v1/nodes?days_active={days_active}&limit={CORE_PAGE}&offset={offset}"
+        );
+        let body = client.get(&url).await.map_err(|error| ProbeError::Fetch {
+            what: "/api/v1/nodes",
+            error,
+        })?;
+        let (page_nodes, total, skipped) =
+            parse_core_nodes(&body).map_err(ProbeError::NotMeshview)?;
+        // Counted before nodes without a key are left out, which is how far
+        // the instance's list has gone.
+        let got = page_nodes.len() + skipped;
+        nodes.extend(
+            page_nodes
+                .into_iter()
+                .filter(|node| seen.insert(node.key.clone())),
+        );
+        offset += got;
+        if got == 0 || offset >= total {
+            break;
+        }
+    }
+    Ok(nodes)
+}
+
+#[derive(Deserialize)]
+struct CoreNodesBody {
+    nodes: Vec<Value>,
+    total: Option<usize>,
+}
+
+/// Reads a page of Meshview Core's nodes: those read, how many there are in
+/// all, and how many were left out. A node without a public key is left out;
+/// everything else is optional.
+pub fn parse_core_nodes(body: &[u8]) -> Result<(Vec<Node>, usize, usize), String> {
+    let parsed: CoreNodesBody =
+        serde_json::from_slice(body).map_err(|_| not_json("the nodes API", body))?;
+    let nodes: Vec<Node> = parsed.nodes.iter().filter_map(parse_core_node).collect();
+    let skipped = parsed.nodes.len() - nodes.len();
+    let total = parsed.total.unwrap_or(parsed.nodes.len());
+    Ok((nodes, total, skipped))
+}
+
+/// The node types MeshCore has.
+const CORE_TYPES: [&str; 4] = ["chat", "repeater", "room", "sensor"];
+
+/// A Meshview Core node. A position within a degree of 0,0 is left out, as
+/// for Meshtastic: it is what a node without one says.
+fn parse_core_node(value: &Value) -> Option<Node> {
+    let key = value.get("public_key")?.as_str()?.to_ascii_lowercase();
+    if key.len() != 64 || !key.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let float = |name| value.get(name).and_then(Value::as_f64);
+    let position = match (float("lat"), float("lon")) {
+        (Some(lat), Some(lon))
+            if (-90.0..=90.0).contains(&lat)
+                && (-180.0..=180.0).contains(&lon)
+                && !(lat.abs() <= 1.0 && lon.abs() <= 1.0) =>
+        {
+            Some((lat, lon))
+        }
+        _ => None,
+    };
+    let int = |name| value.get(name).and_then(Value::as_i64);
+    Some(Node {
+        network: Network::MeshCore,
+        key,
+        node_id: None,
+        node_type: value
+            .get("type")
+            .and_then(Value::as_str)
+            .filter(|kind| CORE_TYPES.contains(kind))
+            .map(str::to_string),
+        long_name: value
+            .get("name")
+            .and_then(Value::as_str)
+            .and_then(|text| clean(text.to_string(), TEXT_MAX)),
+        short_name: None,
+        hw_model: None,
+        firmware: None,
+        role: None,
+        channel: None,
+        position,
+        is_mqtt_gateway: value.get("is_observer").and_then(Value::as_bool),
+        first_seen_us: int("first_seen_us"),
+        last_seen_us: int("last_seen_us"),
+    })
 }
 
 #[derive(Deserialize)]
@@ -126,7 +244,7 @@ pub fn parse_nodes(body: &[u8]) -> Result<Vec<Node>, String> {
         .nodes
         .iter()
         .filter_map(parse_node)
-        .filter(|node| seen.insert(node.node_id))
+        .filter(|node| seen.insert(node.key.clone()))
         .collect())
 }
 
@@ -159,7 +277,10 @@ fn parse_node(value: &Value) -> Option<Node> {
     let int = |key| value.get(key).and_then(Value::as_i64);
 
     Some(Node {
-        node_id,
+        network: Network::Meshtastic,
+        key: format!("!{node_id:08x}"),
+        node_id: Some(node_id),
+        node_type: None,
         long_name: text("long_name"),
         short_name: text("short_name"),
         hw_model: text("hw_model"),
@@ -244,7 +365,9 @@ mod tests {
         ]}"#;
         let nodes = parse_nodes(body).unwrap();
         assert_eq!(nodes.len(), 6);
-        assert_eq!(nodes[0].node_id, 48915332);
+        assert_eq!(nodes[0].node_id, Some(48915332));
+        assert_eq!(nodes[0].key, "!02ea6384");
+        assert_eq!(nodes[0].network, Network::Meshtastic);
         assert_eq!(nodes[0].long_name.as_deref(), Some("%Modulo Industries"));
         assert_eq!(nodes[0].firmware, None);
         assert_eq!(nodes[0].position, Some((37.7367226, -122.4406628)));
@@ -255,6 +378,41 @@ mod tests {
         assert_eq!(nodes[3].position, None);
         assert_eq!(nodes[4].position, None);
         assert_eq!(nodes[5].position, Some((1.0000001, 0.0)));
+    }
+
+    #[test]
+    fn meshview_core_s_nodes_are_read_as_it_answers_them() {
+        let body = br#"{"nodes": [
+            {"public_key": "C14FE2C5C76E6F880E7E007FDC260B9A1091A8D777A17AAC98D9A2E66EAFCC8E",
+             "name": "Pastoriza", "type": "repeater", "lat": 42.4, "lon": -8.8,
+             "is_observer": false, "first_seen_us": 1796151347853376,
+             "last_seen_us": 1796151392789272},
+            {"public_key": "ad1c782e9f9b39b0e078a09e3a2198cd9ebf7e8d87576d33e81afc1196421a84",
+             "name": null, "type": "none", "lat": null, "lon": null, "is_observer": true},
+            {"public_key": "1111111111111111111111111111111111111111111111111111111111111111",
+             "lat": 0.0, "lon": 0.0},
+            {"public_key": "c14f"},
+            {"name": "No key"}
+        ], "total": 11}"#;
+        let (nodes, total, skipped) = parse_core_nodes(body).unwrap();
+        assert_eq!(total, 11);
+        assert_eq!(skipped, 2);
+        assert_eq!(nodes.len(), 3);
+        assert_eq!(nodes[0].network, Network::MeshCore);
+        assert_eq!(
+            nodes[0].key,
+            "c14fe2c5c76e6f880e7e007fdc260b9a1091a8d777a17aac98d9a2e66eafcc8e"
+        );
+        assert_eq!(nodes[0].node_id, None);
+        assert_eq!(nodes[0].node_type.as_deref(), Some("repeater"));
+        assert_eq!(nodes[0].position, Some((42.4, -8.8)));
+        assert_eq!(nodes[0].is_mqtt_gateway, Some(false));
+        // A type MeshCore does not have, no name, no position.
+        assert_eq!(nodes[1].node_type, None);
+        assert_eq!(nodes[1].long_name, None);
+        assert_eq!(nodes[1].is_mqtt_gateway, Some(true));
+        // 0,0 is no position.
+        assert_eq!(nodes[2].position, None);
     }
 
     #[test]

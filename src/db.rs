@@ -74,6 +74,8 @@ pub struct Instance {
     pub git_revision: Option<String>,
     pub git_revision_short: Option<String>,
     pub flavor: Option<String>,
+    /// `meshtastic` or `meshcore`, once it has been collected.
+    pub network: Option<String>,
     pub added_at: i64,
     pub last_attempt_at: Option<i64>,
     pub last_success_at: Option<i64>,
@@ -92,9 +94,17 @@ pub struct Version {
 }
 
 /// A node, as an instance reports it.
-#[derive(Debug, Clone, Default, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Node {
-    pub node_id: i64,
+    pub network: Network,
+    /// What tells it apart within its instance: `!` and its number in eight
+    /// hexadecimal digits for a Meshtastic node, as Meshtastic writes it; its
+    /// public key in hexadecimal, lower case, for a MeshCore one.
+    pub key: String,
+    /// A Meshtastic node's number; none for a MeshCore one.
+    pub node_id: Option<i64>,
+    /// A MeshCore node's type: `chat`, `repeater`, `room` or `sensor`.
+    pub node_type: Option<String>,
     pub long_name: Option<String>,
     pub short_name: Option<String>,
     pub hw_model: Option<String>,
@@ -207,13 +217,15 @@ pub async fn record_success(
 
     sqlx::query(
         "UPDATE instance SET version = ?, git_revision = ?, git_revision_short = ?, flavor = ?,
-             last_attempt_at = ?, last_success_at = ?, last_error = NULL, offline_since = NULL
+             network = ?, last_attempt_at = ?, last_success_at = ?, last_error = NULL,
+             offline_since = NULL
          WHERE id = ?",
     )
     .bind(&version.version)
     .bind(&version.git_revision)
     .bind(&version.git_revision_short)
     .bind(&version.flavor)
+    .bind(Network::of(version.flavor.as_deref()).name())
     .bind(now)
     .bind(now)
     .bind(instance)
@@ -227,13 +239,16 @@ pub async fn record_success(
 
     for chunk in nodes.chunks(NODES_PER_INSERT) {
         let mut insert = QueryBuilder::new(
-            "INSERT OR REPLACE INTO node (instance_id, node_id, long_name, short_name, hw_model,
-                 firmware, role, channel, lat, lon, is_mqtt_gateway, first_seen_us,
-                 last_seen_us) ",
+            "INSERT OR REPLACE INTO node (instance_id, network, node_key, node_id, node_type, long_name,
+                 short_name, hw_model, firmware, role, channel, lat, lon, is_mqtt_gateway,
+                 first_seen_us, last_seen_us) ",
         );
         insert.push_values(chunk, |mut row, node| {
             row.push_bind(instance)
+                .push_bind(node.network.name())
+                .push_bind(&node.key)
                 .push_bind(node.node_id)
+                .push_bind(&node.node_type)
                 .push_bind(&node.long_name)
                 .push_bind(&node.short_name)
                 .push_bind(&node.hw_model)
@@ -411,6 +426,53 @@ pub struct NodeFilter {
     pub region: Option<String>,
     pub channel: Option<String>,
     pub instance_url: Option<String>,
+    pub network: Option<Network>,
+}
+
+/// The mesh network an instance reads, and so its nodes: Meshview Core reads
+/// MeshCore; every other Meshview, Meshtastic. Its flavor tells which when it
+/// is collected, and it is kept on its own from then on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Network {
+    Meshtastic,
+    MeshCore,
+}
+
+impl Network {
+    pub fn of(flavor: Option<&str>) -> Self {
+        if flavor == Some(CORE_FLAVOR) {
+            Self::MeshCore
+        } else {
+            Self::Meshtastic
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Meshtastic => "meshtastic",
+            Self::MeshCore => "meshcore",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        match name {
+            "meshtastic" => Some(Self::Meshtastic),
+            "meshcore" => Some(Self::MeshCore),
+            _ => None,
+        }
+    }
+}
+
+/// What Meshview Core's `/version` says it is.
+pub const CORE_FLAVOR: &str = "core";
+
+/// Which Meshview an instance runs, by name, from its flavor.
+pub fn meshview_name(flavor: Option<&str>) -> &'static str {
+    match flavor {
+        Some("rust") => "Meshview Rust",
+        Some(CORE_FLAVOR) => "Meshview Core",
+        _ => "Meshview",
+    }
 }
 
 /// A node with the instance it comes from.
@@ -419,7 +481,10 @@ pub struct NodeRow {
     pub instance_url: String,
     pub country: String,
     pub region: Option<String>,
-    pub node_id: i64,
+    pub network: String,
+    pub node_key: String,
+    pub node_id: Option<i64>,
+    pub node_type: Option<String>,
     pub long_name: Option<String>,
     pub short_name: Option<String>,
     pub hw_model: Option<String>,
@@ -440,7 +505,8 @@ pub struct NodeRow {
 /// add lookups.
 pub async fn nodes(pool: &SqlitePool, filter: &NodeFilter) -> Result<Vec<NodeRow>> {
     let mut query = QueryBuilder::new(
-        "SELECT i.url AS instance_url, i.country, i.region, n.node_id, n.long_name,
+        "SELECT i.url AS instance_url, i.country, i.region, n.network, n.node_key, n.node_id,
+             n.node_type, n.long_name,
              n.short_name, n.hw_model, n.firmware, n.role, n.channel, n.lat, n.lon,
              n.is_mqtt_gateway, n.first_seen_us, n.last_seen_us
          FROM node n JOIN instance i ON i.id = n.instance_id
@@ -459,7 +525,10 @@ pub async fn nodes(pool: &SqlitePool, filter: &NodeFilter) -> Result<Vec<NodeRow
     if let Some(url) = &filter.instance_url {
         query.push(" AND i.url = ").push_bind(url);
     }
-    query.push(" ORDER BY n.instance_id, n.node_id");
+    if let Some(network) = filter.network {
+        query.push(" AND n.network = ").push_bind(network.name());
+    }
+    query.push(" ORDER BY n.instance_id, n.node_key");
     Ok(query.build_query_as().fetch_all(pool).await?)
 }
 

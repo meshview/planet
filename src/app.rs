@@ -223,8 +223,12 @@ async fn instance_action(
             )
             .await?;
             match added {
-                admin::Added::Answered { version, nodes } => {
-                    println!("{url} added: Meshview {version}, {nodes} nodes");
+                admin::Added::Answered {
+                    meshview,
+                    version,
+                    nodes,
+                } => {
+                    println!("{url} added: {meshview} {version}, {nodes} nodes");
                 }
                 admin::Added::NotAnswering(error) => {
                     println!("{url} added, not answering yet: {error}");

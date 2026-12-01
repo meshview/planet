@@ -1,6 +1,8 @@
 /* The world map: every node with a position, from every instance that
-   answers, clustered, coloured by channel as Meshview colours them, and
-   filtered by how recently it was heard, country, instance and channel.
+   answers, clustered, coloured by channel as Meshview colours them, or, a
+   MeshCore node from a Meshview Core, by its type as Meshview Core colours
+   them, and filtered by how recently it was heard, country, instance, and
+   channel or type.
 
    Node names and everything else from the meshes are escaped before they
    reach the page: they are whatever their owners typed. */
@@ -21,11 +23,27 @@
     const OTHER_COLOUR = "#6e6e6e";
     const DAY_CHOICES = [1, 3, 7, 14, 30];
 
+    // Meshview Core's colours for MeshCore's node types, and their names.
+    const CORE_TYPE_COLOURS = {
+        repeater: "#c2410c", chat: "#0d9488", room: "#7c3aed", sensor: "#ca8a04", "": "#64748b",
+    };
+    const coreTypeName = type => ({
+        repeater: MeshI18n.t("Repeater"), chat: MeshI18n.t("Companion"),
+        room: MeshI18n.t("Room server"), sensor: MeshI18n.t("Sensor"),
+    })[type] || MeshI18n.t("Unknown type");
+    const CORE = "core:";
+
     const presetOf = channel => {
         const key = String(channel || "").toLowerCase().replace(/[\s_-]+/g, "");
         return Object.hasOwn(PRESET_COLOURS, key) ? key : OTHER;
     };
-    const colourOf = group => PRESET_COLOURS[group] || OTHER_COLOUR;
+    // The group a node is filtered and coloured by: a Meshtastic node's
+    // channel preset, a MeshCore node's type.
+    const isCore = node => node.network === "meshcore";
+    const groupOf = node => isCore(node) ? CORE + (node.node_type || "") : presetOf(node.channel);
+    const colourOf = group => group.startsWith(CORE)
+        ? CORE_TYPE_COLOURS[group.slice(CORE.length)] || CORE_TYPE_COLOURS[""]
+        : PRESET_COLOURS[group] || OTHER_COLOUR;
 
     // A small, steady offset per node, so that nodes at one spot (two
     // instances hearing the same node, or a node and its neighbour on one
@@ -213,6 +231,7 @@
     // facts, leaving out those it has none for, and at the foot its instance,
     // by its address, as several can share an area; the area on hover.
     function popup(node) {
+        if (isCore(node)) return corePopup(node);
         const instance = instances.get(node.instance_url);
         const id = node.node_id;
         const hex = `!${Number(id).toString(16).padStart(8, "0")}`;
@@ -235,6 +254,31 @@
         return `<div class="node-popup">
             <a class="node-popup-short" href="${escapeHtml(page)}" target="_blank" rel="noopener">${escapeHtml(short || long || unnamed)}</a>
             ${short && long ? `<div class="node-popup-name">${escapeHtml(long)}</div>` : ""}
+            <p class="node-popup-meta">${escapeHtml(meta)}</p>
+            <dl class="node-popup-facts">${facts}</dl>
+            <a class="node-popup-instance" href="${escapeHtml(node.instance_url)}/map" target="_blank" rel="noopener" title="${escapeHtml(area)}">${escapeHtml(hostOf(node.instance_url))}</a>
+        </div>`;
+    }
+
+    // A MeshCore node's: its name, linked to its page on its instance, its
+    // type and the start of its key, and the same foot.
+    function corePopup(node) {
+        const instance = instances.get(node.instance_url);
+        const short = node.id.slice(0, 8);
+        const name = node.long_name || short;
+        const page = `${node.instance_url}/node/${encodeURIComponent(node.id)}`;
+        const area = instance ? instance.area[MeshI18n.language] || instance.area.en : "";
+        const facts = [
+            [MeshI18n.t("Observer"), node.is_mqtt_gateway ? MeshI18n.t("Yes") : null],
+            [MeshI18n.t("First seen"), node.first_seen_us ? formatMoment(node.first_seen_us / 1e6) : null],
+            [MeshI18n.t("Last seen"), node.last_seen_us ? formatMoment(node.last_seen_us / 1e6) : null],
+        ].filter(([, value]) => value)
+            .map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`)
+            .join("");
+        const type = coreTypeName(node.node_type);
+        const meta = `MeshCore · ${type} · ${short}`;
+        return `<div class="node-popup">
+            <a class="node-popup-short" href="${escapeHtml(page)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>
             <p class="node-popup-meta">${escapeHtml(meta)}</p>
             <dl class="node-popup-facts">${facts}</dl>
             <a class="node-popup-instance" href="${escapeHtml(node.instance_url)}/map" target="_blank" rel="noopener" title="${escapeHtml(area)}">${escapeHtml(hostOf(node.instance_url))}</a>
@@ -264,7 +308,7 @@
         let mapped = 0;
         let heard = 0;
         for (const node of scoped) {
-            if (hiddenChannels.has(presetOf(node.channel))) continue;
+            if (hiddenChannels.has(groupOf(node))) continue;
             heard++;
             sources.add(node.instance_url);
             if (node.marker) {
@@ -301,12 +345,19 @@
         const names = new Map();
         for (const node of scoped) {
             if (!node.marker) continue;
-            const group = presetOf(node.channel);
+            const group = groupOf(node);
             counts.set(group, (counts.get(group) || 0) + 1);
-            if (group !== OTHER && !names.has(group)) names.set(group, node.channel);
+            if (group.startsWith(CORE)) {
+                names.set(group, `MeshCore · ${coreTypeName(group.slice(CORE.length))}`);
+            } else if (group !== OTHER && !names.has(group)) {
+                names.set(group, node.channel);
+            }
         }
+        // Meshtastic's channels first, the most nodes first and the others
+        // last; then MeshCore's types, the same way.
+        const rank = group => group.startsWith(CORE) ? 2 : group === OTHER ? 1 : 0;
         const groups = [...counts.keys()].sort((a, b) =>
-            a === OTHER ? 1 : b === OTHER ? -1 : counts.get(b) - counts.get(a));
+            rank(a) - rank(b) || counts.get(b) - counts.get(a));
         channelPanel.hidden = groups.length === 0;
         channelBox.replaceChildren(...groups.map(group => {
             const label = document.createElement("label");
@@ -397,8 +448,8 @@
             nodes = answer.nodes;
             for (const node of nodes) {
                 if (node.lat == null || node.lon == null) continue;
-                const colour = colourOf(presetOf(node.channel));
-                const position = jitter(node.lat, node.lon, `${node.instance_url}:${node.node_id}`);
+                const colour = colourOf(groupOf(node));
+                const position = jitter(node.lat, node.lon, `${node.instance_url}:${node.id}`);
                 node.marker = L.circleMarker(position, {
                     radius: 6, weight: 1.5, color: "#ffffff", fillColor: colour, fillOpacity: 0.95,
                 }).bindPopup(() => popup(node), {closeButton: false, maxWidth: 340});

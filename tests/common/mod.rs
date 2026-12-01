@@ -33,6 +33,10 @@ pub enum Kind {
     NotMeshview,
     /// A Meshview answering a nodes list far larger than any limit.
     Huge,
+    /// Meshview Core: MeshCore nodes at /api/v1/nodes, in pages of at most
+    /// four, whatever the limit asked for, so that reading them all takes
+    /// several.
+    Core,
 }
 
 #[derive(Clone)]
@@ -97,6 +101,12 @@ async fn version(State(b): State<Behaviour>) -> Response {
             "git_revision_short": "21714da", "flavor": "rust"
         }))
         .into_response(),
+        Kind::Core => axum::Json(json!({
+            "version": "0.1.0", "release_date": "2026-12-01",
+            "git_revision": "107bf19ee2a2526c6ac26eb8ab336f2cceea1a9a",
+            "git_revision_short": "107bf19", "flavor": "core"
+        }))
+        .into_response(),
         Kind::Python | Kind::Huge => axum::Json(json!({
             "version": "4.0.0", "release_date": "2026-11-01",
             "git_revision": "unknown", "git_revision_short": "unknown"
@@ -142,15 +152,73 @@ fn nodes_body(count: usize) -> serde_json::Value {
     json!({ "nodes": nodes })
 }
 
-async fn v1_nodes(State(b): State<Behaviour>) -> Response {
+/// A page of Meshview Core's nodes, as it answers them: heard an hour ago but
+/// every fifth, twenty days ago, which this pretend one does not filter, as
+/// the real one would; every third without a position; repeaters, but the
+/// first, a companion and an observer.
+fn core_nodes_body(count: usize, offset: usize, limit: usize) -> serde_json::Value {
+    let now_us = meshview_planet::collector::unix_now() * 1_000_000;
+    let hour_us = 3_600 * 1_000_000;
+    let nodes: Vec<_> = (offset..count.min(offset + limit.min(4)))
+        .map(|i| {
+            let (lat, lon) = if i % 3 == 2 {
+                (serde_json::Value::Null, serde_json::Value::Null)
+            } else {
+                (json!(42.4 + i as f64 / 100.0), json!(-8.8))
+            };
+            json!({
+                "public_key": format!("{:064x}", 0xc14f00 + i),
+                "name": format!("Core {i}"),
+                "type": if i == 0 { "chat" } else { "repeater" },
+                "lat": lat,
+                "lon": lon,
+                "is_observer": i == 0,
+                "first_seen_us": 1_790_000_000_000_000_i64,
+                "last_seen_us": if i % 5 == 4 {
+                    now_us - 20 * 24 * hour_us
+                } else {
+                    now_us - hour_us
+                },
+            })
+        })
+        .collect();
+    json!({ "nodes": nodes, "total": count })
+}
+
+async fn v1_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Response {
     let kind = *b.kind.lock().unwrap();
     let count = *b.nodes.lock().unwrap();
     match kind {
+        Kind::Core => {
+            let query: std::collections::HashMap<String, String> =
+                url_pairs(uri.query().unwrap_or_default());
+            let number = |name: &str, default| {
+                query
+                    .get(name)
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(default)
+            };
+            axum::Json(core_nodes_body(
+                count,
+                number("offset", 0),
+                number("limit", 50),
+            ))
+            .into_response()
+        }
         Kind::Rust => axum::Json(nodes_body(count)).into_response(),
         Kind::Broken => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
         Kind::NotMeshview => page(),
         _ => StatusCode::NOT_FOUND.into_response(),
     }
+}
+
+/// A query string's pairs, as they come: the tests only send numbers.
+fn url_pairs(query: &str) -> std::collections::HashMap<String, String> {
+    query
+        .split('&')
+        .filter_map(|pair| pair.split_once('='))
+        .map(|(k, v)| (k.to_string(), v.to_string()))
+        .collect()
 }
 
 async fn legacy_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Response {
@@ -170,6 +238,8 @@ async fn legacy_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Respo
         }
         Kind::Broken => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
         Kind::NotMeshview => page(),
+        // Meshview Core has no API outside a version.
+        Kind::Core => StatusCode::NOT_FOUND.into_response(),
     }
 }
 

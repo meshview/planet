@@ -29,8 +29,12 @@ const DAY: i64 = 86_400;
 /// How an added instance went.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Added {
-    /// It answered, with this version and these many nodes.
-    Answered { version: String, nodes: usize },
+    /// It answered, as this Meshview, with this version and these many nodes.
+    Answered {
+        meshview: &'static str,
+        version: String,
+        nodes: usize,
+    },
     /// It did not, for this reason, and was added anyway.
     NotAnswering(String),
 }
@@ -70,6 +74,7 @@ pub async fn add(
         Ok(snapshot) => {
             db::record_success(pool, id, now, &snapshot.version, &snapshot.nodes).await?;
             Added::Answered {
+                meshview: db::meshview_name(snapshot.version.flavor.as_deref()),
                 version: snapshot.version.version,
                 nodes: snapshot.nodes.len(),
             }

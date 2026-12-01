@@ -34,6 +34,7 @@ async fn an_instance_that_answers_is_added_with_its_nodes() {
     assert_eq!(
         added,
         Added::Answered {
+            meshview: "Meshview Rust",
             version: "5.0.0".into(),
             nodes: 10
         }
@@ -214,6 +215,7 @@ fn the_list_is_grouped_by_state() {
         git_revision: None,
         git_revision_short: None,
         flavor: None,
+        network: Some("meshtastic".into()),
         added_at: NOW - 40 * DAY,
         last_attempt_at: Some(NOW - 600),
         last_success_at: Some(NOW - 600),
