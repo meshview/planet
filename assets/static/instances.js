@@ -43,10 +43,13 @@
     }
 
     function row(instance) {
-        // Meshview Rust says so in its /version; the Python one says nothing.
+        // Meshview Rust and Meshview Core say so in their /version, Core with
+        // an atom, for its nucleus; the Python one says nothing.
         const flavor = instance.flavor === "rust"
             ? `<span class="ti ti-brand-rust" role="img" aria-label="Rust" title="Meshview Rust"></span> `
-            : "";
+            : instance.flavor === "core"
+                ? `<span class="ti ti-atom" role="img" aria-label="Core" title="Meshview Core"></span> `
+                : "";
         const version = instance.version
             ? `${flavor}${escapeHtml(instance.version)}${instance.git_revision_short && instance.git_revision_short !== "unknown"
                 ? ` <small>(${escapeHtml(instance.git_revision_short)})</small>` : ""}`

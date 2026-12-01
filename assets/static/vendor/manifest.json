@@ -20,6 +20,7 @@
     "source": "https://registry.npmjs.org/@tabler/icons/-/icons-3.51.0.tgz",
     "archive_sha256": "b30108713d3fa60aee862c2a133225da8e0f309be0708fe2925763ff810c766c",
     "files": [
+      "icons/outline/atom.svg",
       "icons/outline/brand-rust.svg",
       "icons/outline/chevron-right.svg",
       "icons/outline/info-circle.svg",
