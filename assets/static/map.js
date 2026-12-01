@@ -77,10 +77,17 @@
     const daysSelect = document.getElementById("filter-days");
     const countrySelect = document.getElementById("filter-country");
     const instanceSelect = document.getElementById("filter-instance");
+    const networkSelect = document.getElementById("filter-network");
+    const networkTabs = document.getElementById("network-tabs");
     const channelBox = document.getElementById("channel-filters");
     const channelPanel = document.getElementById("filter-container");
     const status = document.getElementById("map-status");
     const hiddenChannels = new Set();
+    // The network whose pills the bar shows, when there are nodes of both.
+    let shownNetwork = "meshtastic";
+    const NETWORKS = ["meshtastic", "meshcore"];
+    const networkOf = node => isCore(node) ? "meshcore" : "meshtastic";
+    const networkName = network => network === "meshcore" ? "MeshCore" : "Meshtastic";
     let instances = new Map();
     let nodes = [];
     let markers = [];
@@ -289,12 +296,14 @@
         return {
             country: countrySelect.value,
             instance: instanceSelect.value,
+            network: networkSelect.value,
         };
     }
 
     // Whether a node passes the country and instance filters; the channels
     // are counted after these, so that their counts say what each would add.
-    function inScope(node, {country, instance}) {
+    function inScope(node, {country, instance, network}) {
+        if (network && networkOf(node) !== network) return false;
         if (instance && node.instance_url !== instance) return false;
         if (country && instances.get(node.instance_url)?.country !== country) return false;
         return true;
@@ -343,12 +352,21 @@
     function renderChannels(scoped) {
         const counts = new Map();
         const names = new Map();
+        // The nodes on the map of each network, for its tab; the pills are
+        // those of the network shown, or of the one there is.
+        const perNetwork = new Map();
         for (const node of scoped) {
-            if (!node.marker) continue;
+            if (node.marker) perNetwork.set(networkOf(node), (perNetwork.get(networkOf(node)) || 0) + 1);
+        }
+        const present = NETWORKS.filter(network => perNetwork.has(network));
+        if (!present.includes(shownNetwork) && present.length) shownNetwork = present[0];
+        renderNetworkTabs(present, perNetwork);
+        for (const node of scoped) {
+            if (!node.marker || networkOf(node) !== shownNetwork) continue;
             const group = groupOf(node);
             counts.set(group, (counts.get(group) || 0) + 1);
             if (group.startsWith(CORE)) {
-                names.set(group, `MeshCore · ${coreTypeName(group.slice(CORE.length))}`);
+                names.set(group, coreTypeName(group.slice(CORE.length)));
             } else if (group !== OTHER && !names.has(group)) {
                 names.set(group, node.channel);
             }
@@ -381,6 +399,29 @@
         }));
     }
 
+    // A tab for each network, only when both have nodes on the map.
+    function renderNetworkTabs(present, perNetwork) {
+        networkTabs.hidden = present.length < 2;
+        if (networkTabs.hidden) return;
+        networkTabs.replaceChildren(...present.map(network => {
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "map-network-tab";
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-selected", String(network === shownNetwork));
+            const name = document.createElement("span");
+            name.textContent = networkName(network);
+            const count = document.createElement("small");
+            count.textContent = formatNumber(perNetwork.get(network));
+            tab.append(name, count);
+            tab.addEventListener("click", () => {
+                shownNetwork = network;
+                apply();
+            });
+            return tab;
+        }));
+    }
+
     function fillSelects() {
         const online = [...instances.values()].filter(instance => instance.status === "online");
         const keep = (select, value) => {
@@ -391,15 +432,22 @@
             .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.language));
         countrySelect.replaceChildren(countrySelect.options[0], ...countries.map(([code, name]) => new Option(name, code)));
         keep(countrySelect, params.get("country") || "");
+        // The network to choose from only when instances of both are online.
+        const networks = new Set(online.map(instance => instance.network || "meshtastic"));
+        document.querySelectorAll(".network-filter").forEach(el => { el.hidden = networks.size < 2; });
+        keep(networkSelect, networks.size < 2 ? "" : params.get("network") || "");
+        if (networkSelect.value) shownNetwork = networkSelect.value;
         fillInstances();
         keep(instanceSelect, params.get("instance") || "");
     }
 
     function fillInstances() {
         const country = countrySelect.value;
+        const network = networkSelect.value;
         const current = instanceSelect.value;
         const choices = [...instances.values()]
-            .filter(instance => instance.status === "online" && (!country || instance.country === country))
+            .filter(instance => instance.status === "online" && (!country || instance.country === country)
+                && (!network || (instance.network || "meshtastic") === network))
             .map(instance => [instance.url, `${instance.area[MeshI18n.language] || instance.area.en} · ${hostOf(instance.url)}`])
             .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.language));
         instanceSelect.replaceChildren(instanceSelect.options[0], ...choices.map(([url, name]) => new Option(name, url)));
@@ -414,6 +462,7 @@
         set("days", daysSelect.value, daysSelect.dataset.default);
         set("country", countrySelect.value, "");
         set("instance", instanceSelect.value, "");
+        set("network", networkSelect.value, "");
         url.searchParams.delete("full");
         url.searchParams.delete("lang");
         history.replaceState(null, "", url.pathname + url.search + url.hash);
@@ -497,5 +546,10 @@
         apply({fit: true});
     });
     instanceSelect.addEventListener("change", () => apply({fit: true}));
-    load({fit: Boolean(params.get("country") || params.get("instance"))});
+    networkSelect.addEventListener("change", () => {
+        if (networkSelect.value) shownNetwork = networkSelect.value;
+        fillInstances();
+        apply({fit: true});
+    });
+    load({fit: Boolean(params.get("country") || params.get("instance") || params.get("network"))});
 })();

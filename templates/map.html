@@ -98,6 +98,16 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
 #filter-container.is-folded .map-legend-toggle { width:32px; height:32px; margin:-8px; border-radius:var(--mesh-radius); }
 #filter-container.is-folded .map-legend-toggle svg { transform:rotate(180deg); }
 .map-filter-pills { display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0; }
+/* With nodes of both networks, a tab for each before the pills, which are
+   those of the tab chosen: Meshtastic's channels or MeshCore's types. */
+.map-network-tabs { display:inline-flex; flex-shrink:0; height:32px; padding:2px; border-radius:16px; background:var(--mesh-surface-2); box-shadow:inset 0 0 0 1px var(--mesh-border); }
+.map-network-tabs[hidden] { display:none; }
+.map-network-tab { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 12px; border:0; border-radius:14px; background:transparent; color:var(--mesh-muted); font:inherit; font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer; }
+.map-network-tab small { font-size:12px; font-weight:400; }
+.map-network-tab[aria-selected="true"] { background:var(--mesh-surface); color:var(--mesh-text); box-shadow:0 1px 2px rgba(0,0,0,.12); }
+.map-network-tab:focus-visible { outline:2px solid var(--mesh-primary); outline-offset:1px; }
+#filter-container .map-filter-pills > .map-filter-pills { display:contents; }
+.planet-filters [hidden] { display:none; }
 .map-filter { display:inline-flex; align-items:center; gap:7px; height:32px; margin:0; padding:0 12px 0 10px; border:1px solid var(--mesh-border-strong); border-radius:16px; background:var(--mesh-surface); font-size:13px; font-weight:500; white-space:nowrap; cursor:pointer; user-select:none; }
 .map-filter:has(input:checked) { background:var(--mesh-soft); border-color:var(--mesh-hover); }
 .map-filter:hover { border-color:var(--mesh-muted); }
@@ -110,6 +120,8 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
     #planet-summary { right:62px; width:auto; max-width:none; }
     #filter-container { left:10px; bottom:10px; max-width:calc(100% - 20px); }
     .map-filter { height:30px; padding:0 10px 0 8px; font-size:12.5px; }
+    .map-network-tabs { height:30px; }
+    .map-network-tab { height:26px; padding:0 10px; font-size:12.5px; }
 }
 
 /* Loading the nodes, or failing to, over the middle of the map. */
@@ -144,6 +156,12 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
             <select id="filter-country" class="mesh-select">
                 <option value="">{{ "All countries" | tr }}</option>
             </select>
+            <label for="filter-network" class="network-filter" hidden>{{ "Network" | tr }}</label>
+            <select id="filter-network" class="mesh-select network-filter" hidden>
+                <option value="">{{ "All networks" | tr }}</option>
+                <option value="meshtastic">Meshtastic</option>
+                <option value="meshcore">MeshCore</option>
+            </select>
             <label for="filter-instance">{{ "Instance" | tr }}</label>
             <select id="filter-instance" class="mesh-select">
                 <option value="">{{ "All instances" | tr }}</option>
@@ -152,7 +170,10 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
     </details>
     <div id="filter-container" class="planet-float" role="group" aria-label="{{ "Channels" | tr }}" hidden>
         <button type="button" id="map-legend-toggle" class="map-legend-toggle" aria-controls="channel-filters" aria-expanded="true" title="{{ "Hide the channels" | tr }}" aria-label="{{ "Hide the channels" | tr }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button>
-        <div id="channel-filters" class="map-filter-pills"></div>
+        <div class="map-filter-pills">
+            <div id="network-tabs" class="map-network-tabs" role="tablist" aria-label="{{ "Network" | tr }}" hidden></div>
+            <div id="channel-filters" class="map-filter-pills"></div>
+        </div>
     </div>
     <p id="map-status" class="planet-float is-loading" role="status">{{ "Loading nodes…" | tr }}</p>
 </section>
