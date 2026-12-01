@@ -364,13 +364,29 @@
             duplicate: () => MeshI18n.t("That instance is already on the list."),
             blocked: () => MeshI18n.t("That instance is not accepted on this site."),
             not_meshview: () => MeshI18n.t("The instance did not answer as a Meshview does. Check the address, and that it can be reached from the Internet."),
+            planet: () => MeshI18n.t("That is a Meshview Planet, which gathers instances: it cannot be one of them."),
             rate_limited: () => MeshI18n.t("Too many attempts from your address. Try again in an hour."),
             disabled: () => MeshI18n.t("New instances are not being accepted right now."),
         };
 
+        // The message beside the button, or, on a phone, where the hint was;
+        // why exactly, which comes in the instance's terms, on hover, so that
+        // the box keeps its height.
+        const narrow = window.matchMedia("(max-width:560px)");
+        const hint = form.querySelector(".planet-form-hint");
+        const actions = form.querySelector(".planet-form-actions");
+        const place = () => {
+            if (narrow.matches) hint.before(status); else actions.prepend(status);
+        };
+        place();
+        narrow.addEventListener("change", place);
         function say(kind, text, detail) {
+            // As tall as the hint it stands for, measured while it shows.
+            if (narrow.matches && hint.offsetHeight) status.style.minHeight = `${hint.offsetHeight}px`;
+            if (!narrow.matches) status.style.minHeight = "";
             status.className = kind;
-            status.innerHTML = escapeHtml(text) + (detail ? `<small>${escapeHtml(detail)}</small>` : "");
+            status.textContent = text;
+            status.title = detail || "";
         }
 
         form.addEventListener("submit", async event => {

@@ -407,7 +407,7 @@ pub struct Added {
         (status = 400, description = "The URL or the area is not valid (`invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `bad_request`)", body = ErrorBody),
         (status = 403, description = "Instances are not being accepted (`disabled`), or not this one, which the admin has disabled (`blocked`)", body = ErrorBody),
         (status = 409, description = "Already listed (`duplicate`)", body = ErrorBody),
-        (status = 422, description = "It does not answer as a Meshview (`not_meshview`)", body = ErrorBody),
+        (status = 422, description = "It does not answer as a Meshview (`not_meshview`), or it is a Meshview Planet (`planet`)", body = ErrorBody),
         (status = 429, description = "Too many attempts from this address (`rate_limited`)", body = ErrorBody),
     )
 )]
@@ -494,6 +494,9 @@ pub fn rejection(rejection: Rejection) -> ApiError {
         }
         Rejection::Duplicate => (StatusCode::CONFLICT, "duplicate"),
         Rejection::Blocked => (StatusCode::FORBIDDEN, "blocked"),
+        Rejection::Probe(crate::meshview::ProbeError::Planet) => {
+            (StatusCode::UNPROCESSABLE_ENTITY, "planet")
+        }
         Rejection::Probe(_) => (StatusCode::UNPROCESSABLE_ENTITY, "not_meshview"),
         Rejection::Internal(e) => return ApiError::internal(e),
     };

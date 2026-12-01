@@ -15,7 +15,7 @@
 //! than a number, a name and a type, a position in degrees. They are at
 //! `/api/v1/nodes` too, in pages, all of which are read.
 
-use crate::db::{Network, Node, Version};
+use crate::db::{Network, Node, PLANET_FLAVOR, Version};
 use crate::net::{Client, FetchError};
 use serde::Deserialize;
 use serde_json::Value;
@@ -38,6 +38,8 @@ pub enum ProbeError {
     },
     /// It answered, but not as a Meshview does.
     NotMeshview(String),
+    /// It is a Meshview Planet: this one, or another.
+    Planet,
 }
 
 impl fmt::Display for ProbeError {
@@ -45,6 +47,7 @@ impl fmt::Display for ProbeError {
         match self {
             Self::Fetch { what, error } => write!(f, "{what}: {error}"),
             Self::NotMeshview(why) => write!(f, "does not answer like Meshview: {why}"),
+            Self::Planet => f.write_str(IS_PLANET),
         }
     }
 }
@@ -61,6 +64,9 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
             error,
         })?;
     let version = parse_version(&version).map_err(ProbeError::NotMeshview)?;
+    if version.flavor.as_deref() == Some(PLANET_FLAVOR) {
+        return Err(ProbeError::Planet);
+    }
     if version.network() == Network::MeshCore {
         let nodes = core_nodes(client, base, days_active).await?;
         return Ok(Snapshot { version, nodes });
@@ -70,7 +76,11 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
     let nodes = match client.get(&v1).await {
         // When something answers there but not as a Meshview (a page served
         // for any path, say), the older API may still be behind it.
-        Ok(body) => parse_nodes(&body).ok(),
+        Ok(body) => match parse_nodes(&body) {
+            Ok(nodes) => Some(nodes),
+            Err(why) if why == IS_PLANET => return Err(ProbeError::Planet),
+            Err(_) => None,
+        },
         // Not there: an older Meshview.
         Err(FetchError::Status(_)) => None,
         // Unreachable, or too slow: the older API would only be too.
@@ -92,7 +102,7 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
                     what: "/api/nodes",
                     error,
                 })?;
-            parse_nodes(&body).map_err(ProbeError::NotMeshview)?
+            parse_nodes(&body).map_err(not_meshview)?
         }
     };
 
@@ -232,6 +242,19 @@ pub fn parse_version(body: &[u8]) -> Result<Version, String> {
     })
 }
 
+/// What did not answer as a Meshview does, or is a Planet.
+fn not_meshview(why: String) -> ProbeError {
+    if why == IS_PLANET {
+        ProbeError::Planet
+    } else {
+        ProbeError::NotMeshview(why)
+    }
+}
+
+/// Why a Planet is not taken: its nodes are other instances' already, and
+/// this one's too, when it is itself.
+const IS_PLANET: &str = "it is a Meshview Planet, which gathers other instances' nodes";
+
 #[derive(Deserialize)]
 struct NodesBody {
     nodes: Vec<Value>,
@@ -242,6 +265,15 @@ struct NodesBody {
 pub fn parse_nodes(body: &[u8]) -> Result<Vec<Node>, String> {
     let parsed: NodesBody =
         serde_json::from_slice(body).map_err(|_| not_json("the nodes API", body))?;
+    // A Planet from before it said so in its /version: its nodes come each
+    // with the instance it is from, which no Meshview's do.
+    if parsed
+        .nodes
+        .iter()
+        .any(|node| node.get("instance_url").is_some())
+    {
+        return Err(IS_PLANET.into());
+    }
     let mut seen = std::collections::HashSet::new();
     Ok(parsed
         .nodes
@@ -430,6 +462,13 @@ mod tests {
         assert_eq!(nodes[1].is_mqtt_gateway, Some(true));
         // 0,0 is no position.
         assert_eq!(nodes[2].position, None);
+    }
+
+    #[test]
+    fn a_planet_is_not_an_instance() {
+        let body = br#"{"nodes": [{"id": "!02ea6384", "node_id": 48915332,
+            "instance_url": "https://meshview.example.org"}], "total": 1, "mapped": 0}"#;
+        assert!(parse_nodes(body).unwrap_err().contains("Planet"));
     }
 
     #[test]

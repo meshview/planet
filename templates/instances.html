@@ -57,11 +57,15 @@
 @media(max-width:560px) { .planet-form-row { grid-template-columns:minmax(0,1fr); } }
 .planet-form-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px; }
 .planet-form-hint { margin:0; color:var(--mesh-muted); font-size:12.5px; line-height:1.5; }
-#submit-status { margin:0; font-size:13px; line-height:1.5; }
+/* What came of adding one, beside its button, in the room it leaves: the box
+   keeps its height whatever the answer. */
+#submit-status { flex:1 1 0; min-width:0; margin:0; font-size:13px; line-height:1.4; }
+/* On a phone, beside the button there is room for a word or two: the
+   message takes the hint's place, read already once anything is sent. */
+.planet-form:has(> #submit-status:not(:empty)) .planet-form-hint { display:none; }
 #submit-status:empty { display:none; }
 #submit-status.is-error { color:var(--mesh-danger); }
 #submit-status.is-done { color:var(--mesh-live); }
-#submit-status small { display:block; color:var(--mesh-muted); overflow-wrap:anywhere; }
 .planet-howto ul { margin:0 0 12px; padding-left:20px; }
 .planet-howto li { margin-bottom:6px; }
 
@@ -175,9 +179,9 @@
                 </div>
                 <p class="planet-form-hint">{{ "It is added at once if it answers as a Meshview does: this site asks for its version and its nodes right away. The area is chosen from the list, so that only real places are shown." | tr }}</p>
                 <div class="planet-form-actions">
+                    <p id="submit-status" role="status" aria-live="polite"></p>
                     <button id="submit-button" class="mesh-button is-primary" type="submit"><span class="ti ti-plug" aria-hidden="true"></span> {{ "Add instance" | tr }}</button>
                 </div>
-                <p id="submit-status" role="status" aria-live="polite"></p>
             </form>
         {% else %}
             <p>{{ "New instances are not being accepted right now." | tr }}</p>

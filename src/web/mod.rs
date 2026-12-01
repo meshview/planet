@@ -224,6 +224,10 @@ pub struct Version {
     pub git_revision: &'static str,
     #[schema(example = "d8e2ce5")]
     pub git_revision_short: &'static str,
+    /// What this is, always `planet`: not a Meshview but a gathering of
+    /// them, which no Planet takes as one of its instances.
+    #[schema(example = "planet")]
+    pub flavor: &'static str,
 }
 
 const REVISION: &str = env!("MESHVIEW_PLANET_GIT_REVISION");
@@ -238,6 +242,7 @@ pub fn current_version() -> Version {
         } else {
             &REVISION[..REVISION.len().min(7)]
         },
+        flavor: crate::db::PLANET_FLAVOR,
     }
 }
 

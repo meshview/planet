@@ -33,6 +33,10 @@ pub enum Kind {
     NotMeshview,
     /// A Meshview answering a nodes list far larger than any limit.
     Huge,
+    /// A Meshview Planet, which says so in its /version.
+    Planet,
+    /// A Planet from before it said so: its nodes come with their instance.
+    OldPlanet,
     /// Meshview Core: MeshCore nodes at /api/v1/nodes, in pages of at most
     /// four, whatever the limit asked for, so that reading them all takes
     /// several.
@@ -105,6 +109,16 @@ async fn version(State(b): State<Behaviour>) -> Response {
             "version": "0.1.0", "release_date": "2026-12-01",
             "git_revision": "107bf19ee2a2526c6ac26eb8ab336f2cceea1a9a",
             "git_revision_short": "107bf19", "flavor": "core", "network": "meshcore"
+        }))
+        .into_response(),
+        Kind::Planet => axum::Json(json!({
+            "version": "1.0.0", "release_date": "2026-12-01",
+            "git_revision": "unknown", "git_revision_short": "unknown", "flavor": "planet"
+        }))
+        .into_response(),
+        Kind::OldPlanet => axum::Json(json!({
+            "version": "1.0.0-dev", "release_date": "2026-11-30",
+            "git_revision": "unknown", "git_revision_short": "unknown"
         }))
         .into_response(),
         Kind::Python | Kind::Huge => axum::Json(json!({
@@ -206,6 +220,13 @@ async fn v1_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Response 
             .into_response()
         }
         Kind::Rust => axum::Json(nodes_body(count)).into_response(),
+        Kind::Planet | Kind::OldPlanet => {
+            let mut body = nodes_body(count);
+            for node in body["nodes"].as_array_mut().unwrap() {
+                node["instance_url"] = json!("https://meshview.example.org");
+            }
+            axum::Json(body).into_response()
+        }
         Kind::Broken => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
         Kind::NotMeshview => page(),
         _ => StatusCode::NOT_FOUND.into_response(),
@@ -238,8 +259,9 @@ async fn legacy_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Respo
         }
         Kind::Broken => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
         Kind::NotMeshview => page(),
-        // Meshview Core has no API outside a version.
-        Kind::Core => StatusCode::NOT_FOUND.into_response(),
+        // Meshview Core has no API outside a version, and a Planet's own is
+        // never asked for: its /api/v1/nodes answers.
+        Kind::Core | Kind::Planet | Kind::OldPlanet => StatusCode::NOT_FOUND.into_response(),
     }
 }
 

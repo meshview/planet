@@ -55,6 +55,7 @@
   "Repeater": "Repetidor",
   "Room server": "Servidor de sala",
   "Sensor": "Sensor",
+  "That is a Meshview Planet, which gathers instances: it cannot be one of them.": "Eso es un Meshview Planet, que reúne instancias: no puede ser una de ellas.",
   "The Python Meshview from 3.0 on, and any version of Meshview Rust, answer as this site needs. If yours sits behind a bot check, let /version and /api/nodes through.": "Meshview en Python desde la 3.0, y cualquier versión de Meshview Rust, responden como este sitio necesita. Si el tuyo está detrás de una comprobación antibots, deja pasar /version y /api/nodes.",
   "Never": "Nunca",
   "New instances are not being accepted right now.": "Ahora mismo no se aceptan instancias nuevas.",

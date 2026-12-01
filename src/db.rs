@@ -469,6 +469,10 @@ impl Network {
 /// What Meshview Core's `/version` says it is.
 pub const CORE_FLAVOR: &str = "core";
 
+/// What a Planet's `/version` says it is: never an instance of another, nor of
+/// itself, as its nodes are other instances' already.
+pub const PLANET_FLAVOR: &str = "planet";
+
 /// Which Meshview an instance runs, by name, from its flavor.
 pub fn meshview_name(flavor: Option<&str>) -> &'static str {
     match flavor {

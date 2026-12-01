@@ -454,6 +454,9 @@ async fn submissions_are_refused_with_a_reason() {
     let app = app_with(config).await;
     let meshview = Instance::start(Kind::Rust, 1).await;
     let website = Instance::start(Kind::NotMeshview, 0).await;
+    // A Planet, itself or another, gathers instances already: it is not one.
+    let planet = Instance::start(Kind::Planet, 3).await;
+    let old_planet = Instance::start(Kind::OldPlanet, 3).await;
 
     for (body, status, code) in [
         (
@@ -480,6 +483,16 @@ async fn submissions_are_refused_with_a_reason() {
             json!({"url": website.url, "country": "ES"}),
             StatusCode::UNPROCESSABLE_ENTITY,
             "not_meshview",
+        ),
+        (
+            json!({"url": planet.url, "country": "ES"}),
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "planet",
+        ),
+        (
+            json!({"url": old_planet.url, "country": "ES"}),
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "planet",
         ),
         (json!({"nope": 1}), StatusCode::BAD_REQUEST, "bad_request"),
     ] {

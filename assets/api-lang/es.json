@@ -38,7 +38,6 @@
   "ISO 3166-2, or null for the whole country.": "ISO 3166-2, o null para el país entero.",
   "Instances": "Instancias",
   "Instances are not being accepted (`disabled`), or not this one, which the admin has disabled (`blocked`)": "No se aceptan instancias (`disabled`), o no esta, que el administrador ha desactivado (`blocked`)",
-  "It does not answer as a Meshview (`not_meshview`)": "No responde como un Meshview (`not_meshview`)",
   "Its ISO name, the local one.": "Su nombre ISO, el local.",
   "Its address; `https://` is assumed without a scheme.": "Su dirección; sin esquema se supone `https://`.",
   "Latitude in degrees, null without a position.": "Latitud en grados, null si no tiene posición.",
@@ -120,5 +119,7 @@
   "The mesh network it is on: `meshtastic` or `meshcore`.": "La red mallada en la que está: `meshtastic` o `meshcore`.",
   "What tells it apart on its instance: a Meshtastic node's number as Meshtastic writes it, a MeshCore node's public key in hexadecimal.": "Lo que lo distingue en su instancia: el número de un nodo Meshtastic tal como lo escribe Meshtastic, la clave pública de un nodo MeshCore en hexadecimal.",
   "Which Meshview it is, as its `/version` says: `rust`, `core` for Meshview Core, or null when it does not say, as the Python one.": "Qué Meshview es, según dice su `/version`: `rust`, `core` para Meshview Core, o null cuando no lo dice, como el de Python.",
-  "The mesh network it reads, `meshtastic` or `meshcore`; null until it has been collected.": "La red mallada que lee, `meshtastic` o `meshcore`; null hasta que se recoge por primera vez."
+  "The mesh network it reads, `meshtastic` or `meshcore`; null until it has been collected.": "La red mallada que lee, `meshtastic` o `meshcore`; null hasta que se recoge por primera vez.",
+  "What this is, always `planet`: not a Meshview but a gathering of them, which no Planet takes as one of its instances.": "Qué es, siempre `planet`: no un Meshview sino una reunión de ellos, que ningún Planet acepta como una de sus instancias.",
+  "It does not answer as a Meshview (`not_meshview`), or it is a Meshview Planet (`planet`)": "No responde como un Meshview (`not_meshview`), o es un Meshview Planet (`planet`)"
 }
