@@ -91,6 +91,17 @@ pub struct Version {
     pub git_revision: Option<String>,
     pub git_revision_short: Option<String>,
     pub flavor: Option<String>,
+    /// The mesh network it says it reads, when it says.
+    pub network: Option<Network>,
+}
+
+impl Version {
+    /// The network the instance reads: the one it says; one that does not
+    /// say is Meshtastic, whatever its flavor, which names it and nothing
+    /// more.
+    pub fn network(&self) -> Network {
+        self.network.unwrap_or(Network::Meshtastic)
+    }
 }
 
 /// A node, as an instance reports it.
@@ -225,7 +236,7 @@ pub async fn record_success(
     .bind(&version.git_revision)
     .bind(&version.git_revision_short)
     .bind(&version.flavor)
-    .bind(Network::of(version.flavor.as_deref()).name())
+    .bind(version.network().name())
     .bind(now)
     .bind(now)
     .bind(instance)
@@ -429,9 +440,9 @@ pub struct NodeFilter {
     pub network: Option<Network>,
 }
 
-/// The mesh network an instance reads, and so its nodes: Meshview Core reads
-/// MeshCore; every other Meshview, Meshtastic. Its flavor tells which when it
-/// is collected, and it is kept on its own from then on.
+/// The mesh network an instance reads, and so its nodes, as its `/version`
+/// says (see [`Version::network`]), kept on its own once it is collected.
+/// Its flavor only names it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Network {
     Meshtastic,
@@ -439,14 +450,6 @@ pub enum Network {
 }
 
 impl Network {
-    pub fn of(flavor: Option<&str>) -> Self {
-        if flavor == Some(CORE_FLAVOR) {
-            Self::MeshCore
-        } else {
-            Self::Meshtastic
-        }
-    }
-
     pub fn name(self) -> &'static str {
         match self {
             Self::Meshtastic => "meshtastic",

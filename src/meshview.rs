@@ -11,11 +11,11 @@
 //! there.
 //!
 //! Meshview Core, which reads MeshCore rather than Meshtastic, says so in its
-//! `/version` (`flavor: core`), and its nodes are its own: a public key rather
+//! `/version` (`network: meshcore`), and its nodes are its own: a public key rather
 //! than a number, a name and a type, a position in degrees. They are at
 //! `/api/v1/nodes` too, in pages, all of which are read.
 
-use crate::db::{CORE_FLAVOR, Network, Node, Version};
+use crate::db::{Network, Node, Version};
 use crate::net::{Client, FetchError};
 use serde::Deserialize;
 use serde_json::Value;
@@ -61,7 +61,7 @@ pub async fn probe(client: &Client, base: &str, days_active: u32) -> Result<Snap
             error,
         })?;
     let version = parse_version(&version).map_err(ProbeError::NotMeshview)?;
-    if version.flavor.as_deref() == Some(CORE_FLAVOR) {
+    if version.network() == Network::MeshCore {
         let nodes = core_nodes(client, base, days_active).await?;
         return Ok(Snapshot { version, nodes });
     }
@@ -214,9 +214,11 @@ struct VersionBody {
     git_revision: Option<String>,
     git_revision_short: Option<String>,
     flavor: Option<String>,
+    network: Option<String>,
 }
 
-/// Reads `/version`. Only `version` is required: forks answer just that.
+/// Reads `/version`. Only `version` is required: forks answer just that. A
+/// network that is not one of the two is as good as none.
 pub fn parse_version(body: &[u8]) -> Result<Version, String> {
     let parsed: VersionBody =
         serde_json::from_slice(body).map_err(|_| not_json("/version", body))?;
@@ -226,6 +228,7 @@ pub fn parse_version(body: &[u8]) -> Result<Version, String> {
         git_revision: parsed.git_revision.and_then(|text| clean(text, 64)),
         git_revision_short: parsed.git_revision_short.and_then(|text| clean(text, 16)),
         flavor: parsed.flavor.and_then(|text| clean(text, 16)),
+        network: parsed.network.as_deref().and_then(Network::from_name),
     })
 }
 
@@ -334,8 +337,22 @@ mod tests {
                 git_revision: Some("21714da68cd669122f18abbf798341dee3f32d1b".into()),
                 git_revision_short: Some("21714da".into()),
                 flavor: Some("rust".into()),
+                network: None,
             }
         );
+        // One that says no network is Meshtastic, whatever its flavor.
+        assert_eq!(parse_version(rust).unwrap().network(), Network::Meshtastic);
+        let core = br#"{"version":"0.1.0","flavor":"core"}"#;
+        assert_eq!(parse_version(core).unwrap().network(), Network::Meshtastic);
+        // What it says is what it reads.
+        let said = br#"{"version":"1.0.0","flavor":"fork","network":"meshcore"}"#;
+        assert_eq!(
+            parse_version(said).unwrap().network,
+            Some(Network::MeshCore)
+        );
+        assert_eq!(parse_version(said).unwrap().network(), Network::MeshCore);
+        let odd = br#"{"version":"1.0.0","network":"lora"}"#;
+        assert_eq!(parse_version(odd).unwrap().network(), Network::Meshtastic);
         let plus = br#"{"version":"plus 1.0.0"}"#;
         assert_eq!(parse_version(plus).unwrap().version, "plus 1.0.0");
         assert_eq!(parse_version(plus).unwrap().flavor, None);

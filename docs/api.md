@@ -22,7 +22,9 @@ The documented API is under `/api/v1`: nodes, instances (and adding one),
 their daily history, and the areas an instance can be in. A node and an
 instance say which mesh network they are on, `meshtastic` or `meshcore` (from a
 Meshview Core), and the nodes can be asked for by it: a Meshtastic node has its
-number and a MeshCore one its public key, as `id`. Its addresses and
+number and a MeshCore one its public key, as `id`. An instance's network is what its
+`/version` says in `network`; one that does not say is Meshtastic, whatever its
+`flavor`, which only names it. Its addresses and
 the shape of its answers do not change once published; anything that would
 break a client goes into a next version, served beside it.
 

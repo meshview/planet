@@ -104,7 +104,7 @@ async fn version(State(b): State<Behaviour>) -> Response {
         Kind::Core => axum::Json(json!({
             "version": "0.1.0", "release_date": "2026-12-01",
             "git_revision": "107bf19ee2a2526c6ac26eb8ab336f2cceea1a9a",
-            "git_revision_short": "107bf19", "flavor": "core"
+            "git_revision_short": "107bf19", "flavor": "core", "network": "meshcore"
         }))
         .into_response(),
         Kind::Python | Kind::Huge => axum::Json(json!({
