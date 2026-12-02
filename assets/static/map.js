@@ -531,11 +531,16 @@
         status.classList.add("is-loading");
         status.textContent = MeshI18n.t("Loading nodes…");
         try {
-            const [listed, answer] = await Promise.all([
-                getJson("/api/v1/instances"),
+            // The filters as soon as the instances are known, without waiting
+            // for the nodes, much the larger: the network's row, shown only
+            // when both are there, comes then, not with the map.
+            const [, answer] = await Promise.all([
+                getJson("/api/v1/instances").then(listed => {
+                    instances = new Map(listed.instances.map(instance => [instance.url, instance]));
+                    fillSelects();
+                }),
                 getJson(`/api/v1/nodes?days_active=${encodeURIComponent(daysSelect.value)}`),
             ]);
-            instances = new Map(listed.instances.map(instance => [instance.url, instance]));
             nodes = answer.nodes;
             for (const node of nodes) {
                 if (node.lat == null || node.lon == null) continue;
@@ -545,7 +550,6 @@
                     radius: 6, weight: 1.5, color: "#ffffff", fillColor: colour, fillOpacity: 0.95,
                 }).bindPopup(() => popup(node), {closeButton: false, maxWidth: 340});
             }
-            fillSelects();
             status.hidden = true;
             apply({fit});
         } catch (error) {
