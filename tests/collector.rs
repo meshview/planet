@@ -281,3 +281,19 @@ async fn a_restart_does_not_read_every_instance_again() {
     start_for_a_moment(collector).await;
     assert!(db::last_round(&pool).await.unwrap().unwrap() >= now);
 }
+
+#[tokio::test]
+async fn a_meshview_core_s_pages_count_together() {
+    // Each page is far under the limit, and all of them well over it.
+    let core = Instance::start(Kind::HugeCore, 1_000).await;
+    let (_dir, pool, collector) = planet(settings()).await;
+    db::add_instance(&pool, &core.url, "ES", None, NOW)
+        .await
+        .unwrap();
+    let report = collector.collect_all(NOW).await.unwrap();
+    assert_eq!((report.succeeded, report.failed), (0, 1));
+    let stored = db::instances(&pool).await.unwrap();
+    let error = stored[0].last_error.as_deref().unwrap();
+    assert!(error.contains("/api/v1/nodes"), "{error}");
+    assert!(error.contains("larger"), "{error}");
+}

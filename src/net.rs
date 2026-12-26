@@ -20,6 +20,7 @@ use reqwest::redirect;
 use std::fmt;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::sync::Arc;
+use std::time::Duration;
 use url::{Host, Url};
 
 /// How many redirects a request follows.
@@ -196,6 +197,7 @@ pub fn tls() -> Result<rustls::ClientConfig> {
 #[derive(Clone)]
 pub struct Client {
     http: reqwest::Client,
+    timeout: Duration,
     max_bytes: usize,
     allow_private: bool,
 }
@@ -228,9 +230,20 @@ impl Client {
         }
         Ok(Self {
             http: builder.build().context("building the HTTP client")?,
+            timeout: settings.timeout(),
             max_bytes: settings.max_response_bytes(),
             allow_private,
         })
+    }
+
+    /// How long each request gets.
+    pub fn timeout(&self) -> Duration {
+        self.timeout
+    }
+
+    /// The largest answer read.
+    pub fn max_bytes(&self) -> usize {
+        self.max_bytes
     }
 
     /// GETs a URL and answers its body, refusing an answer that is not a

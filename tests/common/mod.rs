@@ -41,6 +41,8 @@ pub enum Kind {
     /// four, whatever the limit asked for, so that reading them all takes
     /// several.
     Core,
+    /// The same, with pages of some 200 kB.
+    HugeCore,
 }
 
 #[derive(Clone)]
@@ -103,7 +105,7 @@ async fn version(State(b): State<Behaviour>) -> Response {
             "git_revision_short": "21714da", "flavor": "rust"
         }))
         .into_response(),
-        Kind::Core => axum::Json(json!({
+        Kind::Core | Kind::HugeCore => axum::Json(json!({
             "version": "0.1.0", "release_date": "2026-12-01",
             "git_revision": "107bf19ee2a2526c6ac26eb8ab336f2cceea1a9a",
             "git_revision_short": "107bf19", "flavor": "core", "network": "meshcore"
@@ -201,7 +203,7 @@ async fn v1_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Response 
     let kind = *b.kind.lock().unwrap();
     let count = *b.nodes.lock().unwrap();
     match kind {
-        Kind::Core => {
+        Kind::Core | Kind::HugeCore => {
             let query: std::collections::HashMap<String, String> =
                 url_pairs(uri.query().unwrap_or_default());
             let number = |name: &str, default| {
@@ -210,12 +212,11 @@ async fn v1_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Response 
                     .and_then(|v| v.parse().ok())
                     .unwrap_or(default)
             };
-            axum::Json(core_nodes_body(
-                count,
-                number("offset", 0),
-                number("limit", 50),
-            ))
-            .into_response()
+            let mut body = core_nodes_body(count, number("offset", 0), number("limit", 50));
+            if kind == Kind::HugeCore {
+                body["padding"] = json!("x".repeat(200_000));
+            }
+            axum::Json(body).into_response()
         }
         Kind::Rust => axum::Json(nodes_body(count)).into_response(),
         Kind::Planet | Kind::OldPlanet => {
@@ -259,7 +260,9 @@ async fn legacy_nodes(State(b): State<Behaviour>, uri: axum::http::Uri) -> Respo
         Kind::NotMeshview => page(),
         // Meshview Core has no API outside a version, and a Planet's own is
         // never asked for: its /api/v1/nodes answers.
-        Kind::Core | Kind::Planet | Kind::OldPlanet => StatusCode::NOT_FOUND.into_response(),
+        Kind::Core | Kind::HugeCore | Kind::Planet | Kind::OldPlanet => {
+            StatusCode::NOT_FOUND.into_response()
+        }
     }
 }
 

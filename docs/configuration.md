@@ -85,8 +85,8 @@ a path. The log says which variables were used, by name, at start.
 | `interval_minutes` | `240` | Minutes between collection rounds. They count from the last round in the database, so a restart does not bring one forward: the first round after a start runs at once only if the interval since the last one is over (or there was none). |
 | `days_active` | `14` | The nodes asked of each instance: those it heard in this many days. The map's default period is the same. |
 | `concurrency` | `8` | How many instances are read at the same time. |
-| `timeout_seconds` | `60` | Seconds each request to an instance gets, its answer included. |
-| `max_response_mb` | `64` | The largest answer read from an instance, in megabytes. A larger one is a failed collection. |
+| `timeout_seconds` | `60` | Seconds each request to an instance gets, its answer included. A Meshview Core's nodes come in pages, a request each: all of them get five times this. |
+| `max_response_mb` | `64` | The largest answer read from an instance, in megabytes, a Meshview Core's pages counted together. A larger one is a failed collection. |
 | `offline_after_days` | `3` | Days without a good collection after which an instance is offline: last in the list, and its nodes off the map until it answers again. Counted from when it was added, for one that never answered. |
 | `delete_after_days` | `30` | Days offline after which an instance is deleted, with its nodes and its history. |
 | `allow_private_addresses` | `false` | Whether instances on loopback, private, link-local or otherwise not public addresses may be read and submitted. Only for testing: on a public server it lets anyone make it reach into the network it runs in. |

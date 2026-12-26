@@ -20,6 +20,7 @@ use crate::net::{Client, FetchError};
 use serde::Deserialize;
 use serde_json::Value;
 use std::fmt;
+use std::time::Instant;
 
 /// What an instance answered.
 #[derive(Debug, Clone, PartialEq)]
@@ -116,7 +117,12 @@ const CORE_PAGE: usize = 5000;
 /// so that an instance that keeps answering cannot keep the collector there.
 const CORE_PAGES_MAX: usize = 200;
 
-/// Every page of a Meshview Core's nodes.
+/// How many times what one request gets all the pages together may take, for
+/// the same reason: a slow instance must not hold up a round, nor a submission.
+const CORE_TIMEOUTS: u32 = 5;
+
+/// Every page of a Meshview Core's nodes: together no larger than one answer
+/// may be.
 async fn core_nodes(
     client: &Client,
     base: &str,
@@ -127,14 +133,21 @@ async fn core_nodes(
     // On by what each page brings, which may be fewer than asked for, until
     // the total is reached or a page brings none.
     let mut offset = 0;
+    let mut bytes = 0;
+    let started = Instant::now();
+    let failed = |error| ProbeError::Fetch {
+        what: "/api/v1/nodes",
+        error,
+    };
     for _ in 0..CORE_PAGES_MAX {
         let url = format!(
             "{base}/api/v1/nodes?days_active={days_active}&limit={CORE_PAGE}&offset={offset}"
         );
-        let body = client.get(&url).await.map_err(|error| ProbeError::Fetch {
-            what: "/api/v1/nodes",
-            error,
-        })?;
+        let body = client.get(&url).await.map_err(failed)?;
+        bytes += body.len();
+        if bytes > client.max_bytes() {
+            return Err(failed(FetchError::TooLarge(client.max_bytes())));
+        }
         let (page_nodes, total, skipped) =
             parse_core_nodes(&body).map_err(ProbeError::NotMeshview)?;
         // Counted before nodes without a key are left out, which is how far
@@ -148,6 +161,9 @@ async fn core_nodes(
         offset += got;
         if got == 0 || offset >= total {
             break;
+        }
+        if started.elapsed() > client.timeout() * CORE_TIMEOUTS {
+            return Err(failed(FetchError::Timeout));
         }
     }
     Ok(nodes)
