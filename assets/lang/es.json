@@ -140,5 +140,7 @@
   "Tile": "Teja",
   "Violet": "Violeta",
   "Full screen": "Pantalla completa",
-  "Exit full screen": "Salir de pantalla completa"
+  "Exit full screen": "Salir de pantalla completa",
+  "Zoom in": "Acercar",
+  "Zoom out": "Alejar"
 }
