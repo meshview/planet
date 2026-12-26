@@ -188,7 +188,7 @@
     function themed(colors) {
         const ticks = {color: colors.muted, callback: value => formatNumber(value)};
         return {
-            x: {ticks: {color: colors.muted, maxRotation: 0, autoSkipPadding: 16}, grid: {color: colors.border}, border: {color: colors.border}},
+            x: {ticks: {color: colors.muted, maxRotation: 0, autoSkipPadding: 16, callback(value) { return shortDay(this.getLabelForValue(value)); }}, grid: {color: colors.border}, border: {color: colors.border}},
             y: {position: "left", beginAtZero: true, ticks, grid: {color: colors.border}, border: {display: false}},
             // Only while the sum is shown.
             total: {display: "auto", position: "right", beginAtZero: true, ticks: {...ticks, color: colors.text}, grid: {display: false}, border: {display: false}},
@@ -235,6 +235,9 @@
 
     const dayFormat = new Intl.DateTimeFormat(language, {dateStyle: "medium", timeZone: "UTC"});
     const formatDay = date => dayFormat.format(new Date(`${date}T00:00:00Z`));
+    // On the axis, without the year, which the tooltip says.
+    const shortDayFormat = new Intl.DateTimeFormat(language, {day: "numeric", month: "short", timeZone: "UTC"});
+    const shortDay = date => shortDayFormat.format(new Date(`${date}T00:00:00Z`));
 
     // One button for each line, to hide it or show it again.
     function drawLegend() {

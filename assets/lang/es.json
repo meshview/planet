@@ -70,6 +70,8 @@
   "Offline": "Desconectada",
   "On the map": "En el mapa",
   "Online": "Conectada",
+  "Instances online": "Conectadas",
+  "Instances offline": "Desconectadas",
   "Only nodes with a position go on the map; the rest are counted.": "Solo los nodos con posición van al mapa; los demás se cuentan.",
   "Open an issue on GitHub.": "Abre una issue en GitHub.",
   "Other channels": "Otros canales",
