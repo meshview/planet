@@ -100,7 +100,7 @@ async fn version(State(b): State<Behaviour>) -> Response {
         Kind::NotMeshview => page(),
         Kind::Plus => axum::Json(json!({"version": "plus 1.0.0"})).into_response(),
         Kind::Rust => axum::Json(json!({
-            "version": "5.0.0", "release_date": "2026-11-13",
+            "version": "1.0.0", "release_date": "2026-11-13",
             "git_revision": "21714da68cd669122f18abbf798341dee3f32d1b",
             "git_revision_short": "21714da", "flavor": "rust"
         }))

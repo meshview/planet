@@ -4,7 +4,7 @@
 //! Reading a Meshview instance: what it runs, and the nodes it sees.
 //!
 //! Every Meshview answers `/version`. The nodes are at `/api/v1/nodes` in the
-//! Rust Meshview (5.x), which also redirects `/api/nodes` there, and at
+//! Rust Meshview, which also redirects `/api/nodes` there, and at
 //! `/api/nodes` in the Python one (3.x and 4.x) and in forks such as "plus".
 //! All of them take `days_active` and answer `{"nodes": [...]}` with the same
 //! fields, so `/api/v1/nodes` is tried first and `/api/nodes` when it is not

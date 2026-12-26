@@ -273,7 +273,7 @@ async fn instances_in_both_shapes() {
         instance["area"],
         json!({"en": "Galicia, Spain", "es": "Galicia, España"})
     );
-    assert_eq!(instance["version"], "5.0.0");
+    assert_eq!(instance["version"], "1.0.0");
     assert_eq!(instance["git_revision_short"], "21714da");
     assert_eq!(instance["flavor"], "rust");
     assert_eq!(instance["node_count"], 12);

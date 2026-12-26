@@ -69,7 +69,8 @@ program looks when none is named.
 ## The container image
 
 `ghcr.io/meshview/planet`, for amd64 and arm64: `latest` is the latest release,
-a version tag (`1.0.0`) that release, and `master` the latest commit.
+a version tag (`1.0.0`) that release, and `master` the latest commit, which
+promises nothing about your database between releases.
 
 ```sh
 podman run -d --name planet -p 8080:8080 \

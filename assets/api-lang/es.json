@@ -1,7 +1,7 @@
 {
   "A country to choose, with its regions.": "Un país para elegir, con sus regiones.",
   "A daily count.": "Un recuento diario.",
-  "A node is known by its number, `node_id`, the Meshtastic node number; its `id` is the same number as Meshtastic writes it, `!` and eight hex digits. A node heard by two instances is there once for each.": "Un nodo se identifica por su número, `node_id`, el número de nodo de Meshtastic; su `id` es ese mismo número tal como lo escribe Meshtastic, `!` y ocho dígitos hexadecimales. Un nodo que oyen dos instancias aparece una vez por cada una.",
+  "A node is known by its `id` and its `network`: a Meshtastic node's is its number as Meshtastic writes it, `!` and eight hex digits, with the number itself in `node_id`; a MeshCore node's, its public key in hexadecimal. A node heard by two instances is there once for each.": "Un nodo se identifica por su `id` y su `network`: el de un nodo de Meshtastic es su número tal como lo escribe Meshtastic, `!` y ocho dígitos hexadecimales, con el propio número en `node_id`; el de un nodo de MeshCore, su clave pública en hexadecimal. Un nodo que oyen dos instancias aparece una vez por cada una.",
   "A node, as one instance sees it.": "Un nodo, tal como lo ve una instancia.",
   "A parameter is not valid": "Un parámetro no es válido",
   "A region to choose.": "Una región para elegir.",
@@ -99,7 +99,7 @@
   "What is answering": "Qué está respondiendo",
   "What it runs, from its `/version`.": "Qué ejecuta, según su `/version`.",
   "What it runs.": "Qué ejecuta.",
-  "What was wrong, for a program: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `rate_limited`, `disabled`, `not_found` or `internal`.": "Qué estaba mal, para un programa: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `rate_limited`, `disabled`, `not_found` o `internal`.",
+  "What was wrong, for a program: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `planet`, `rate_limited`, `disabled`, `not_found` or `internal`.": "Qué estaba mal, para un programa: `bad_request`, `invalid_url`, `private_address`, `area_required`, `unknown_country`, `unknown_region`, `duplicate`, `blocked`, `not_meshview`, `planet`, `rate_limited`, `disabled`, `not_found` o `internal`.",
   "What was wrong, in English, for a person.": "Qué estaba mal, en inglés, para una persona.",
   "When it last answered, in unix seconds.": "Cuándo respondió por última vez, en segundos unix.",
   "When it was added, in unix seconds.": "Cuándo se añadió, en segundos unix.",

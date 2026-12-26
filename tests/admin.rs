@@ -35,7 +35,7 @@ async fn an_instance_that_answers_is_added_with_its_nodes() {
         added,
         Added::Answered {
             meshview: "Meshview Rust",
-            version: "5.0.0".into(),
+            version: "1.0.0".into(),
             nodes: 10
         }
     );
@@ -211,7 +211,7 @@ fn the_list_is_grouped_by_state() {
         url: url.into(),
         country: "ES".into(),
         region: Some("ES-GA".into()),
-        version: Some("5.0.0".into()),
+        version: Some("1.0.0".into()),
         git_revision: None,
         git_revision_short: None,
         flavor: None,

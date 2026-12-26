@@ -75,7 +75,7 @@ fn added() -> Notice {
         "https://meshview.example.org",
         "ES",
         Some("ES-GA"),
-        "5.0.0",
+        "1.0.0",
         812,
         "203.0.113.7".parse().unwrap(),
         1_794_571_200,
@@ -320,5 +320,5 @@ async fn the_collector_tells_of_instances_going_and_coming_back() {
         "/version: answered HTTP 500"
     );
     assert_eq!(received[1].3["instance"]["node_count"], 4);
-    assert_eq!(received[1].3["instance"]["version"], "5.0.0");
+    assert_eq!(received[1].3["instance"]["version"], "1.0.0");
 }

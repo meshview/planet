@@ -562,7 +562,7 @@ mod tests {
             "https://meshview.example.org",
             "ES",
             Some("ES-GA"),
-            "5.0.0",
+            "1.0.0",
             812,
             "203.0.113.7".parse().unwrap(),
             1_794_571_200,
@@ -575,7 +575,7 @@ mod tests {
         assert_eq!(notice.title(), "New instance: Galicia, Spain");
         assert_eq!(
             notice.message(),
-            "https://meshview.example.org\nMeshview 5.0.0, 812 nodes. Added from the site, from 203.0.113.7."
+            "https://meshview.example.org\nMeshview 1.0.0, 812 nodes. Added from the site, from 203.0.113.7."
         );
         let offline = Notice::offline(
             "https://x.example.org",

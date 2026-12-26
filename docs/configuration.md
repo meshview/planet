@@ -128,5 +128,5 @@ A notice, as ntfy shows it:
 ```text
 New instance: Galicia, Spain
 https://meshview.example.org
-Meshview 5.0.0, 812 nodes. Added from the site, from 203.0.113.7.
+Meshview Rust 1.0.0, 812 nodes. Added from the site, from 203.0.113.7.
 ```

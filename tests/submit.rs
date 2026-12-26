@@ -36,7 +36,7 @@ async fn a_meshview_is_accepted_and_published_at_once() {
     .unwrap();
     assert_eq!(accepted.url, instance.url);
     assert_eq!(accepted.nodes, 8);
-    assert_eq!(accepted.version, "5.0.0");
+    assert_eq!(accepted.version, "1.0.0");
 
     let stored = db::instance_by_url(&pool, &instance.url)
         .await

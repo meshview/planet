@@ -50,6 +50,19 @@ Some tests hold things that are easy to let slip:
 The pre-commit hook in `.githooks/` runs rustfmt and clippy; turn it on once
 per clone with `git config core.hooksPath .githooks`.
 
+## Database migrations
+
+Migrations live in `migrations/`, numbered, and are applied on start. What they
+promise is **from one release to the next**:
+
+- A migration that has been released is never edited, nor removed: any release
+  brings the database of any earlier one up to date, from 1.0.0 on.
+- Between releases there is no such promise. `master` may add migrations, edit
+  them or join them, and a database that followed it then needs putting right
+  by hand, or going back to a backup. Run releases on a database that matters.
+- A release has one migration at most: those added since the last one are
+  joined into it before tagging.
+
 ## Translations
 
 The pages are written in English. A string to translate is `{{ "…" | tr }}` in a

@@ -249,7 +249,7 @@ pub struct Instance {
     pub area: AreaNames,
     pub status: Status,
     /// What it runs, from its `/version`.
-    #[schema(example = "5.0.0")]
+    #[schema(example = "1.0.0")]
     pub version: Option<String>,
     #[schema(example = "21714da68cd669122f18abbf798341dee3f32d1b")]
     pub git_revision: Option<String>,
@@ -384,7 +384,7 @@ pub struct Added {
     pub region: Option<String>,
     pub area: AreaNames,
     /// What it runs.
-    #[schema(example = "5.0.0")]
+    #[schema(example = "1.0.0")]
     pub version: String,
     /// The nodes it answered, already on the map.
     #[schema(example = 812)]
