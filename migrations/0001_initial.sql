@@ -12,12 +12,11 @@ CREATE TABLE instance (
     version TEXT,
     git_revision TEXT,
     git_revision_short TEXT,
-    -- Which Meshview it is, as its /version says: `rust`, or null when it
-    -- does not say, as the Python one.
+    -- Which Meshview it is, as its /version says: `rust`, `core`, or null when
+    -- it does not say, as the Python one.
     flavor TEXT,
-    -- The mesh network it reads, `meshtastic` or `meshcore`, as its flavor
-    -- said at the latest collection: Meshview Core reads MeshCore. Null until
-    -- it is first collected.
+    -- The mesh network it reads, `meshtastic` or `meshcore`, as its /version
+    -- said at the latest collection. Null until it is first collected.
     network TEXT,
     -- Unix seconds.
     added_at INTEGER NOT NULL,
@@ -58,8 +57,6 @@ CREATE TABLE node (
     last_seen_us INTEGER,
     PRIMARY KEY (instance_id, node_key)
 );
-
-CREATE INDEX node_last_seen ON node (last_seen_us);
 
 CREATE TABLE instance_daily (
     instance_id INTEGER NOT NULL REFERENCES instance (id) ON DELETE CASCADE,
