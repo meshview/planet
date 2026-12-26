@@ -12,7 +12,7 @@ Every few hours the server asks each instance for its `/version` and for the nod
 - Positions are in degrees, `lat` and `lon`, and null for a node with none. Nodes on the map are spread by a few metres in the site's pages, never in the API.
 - A node is known by its `id` and its `network`: a Meshtastic node's is its number as Meshtastic writes it, `!` and eight hex digits, with the number itself in `node_id`; a MeshCore node's, its public key in hexadecimal. A node heard by two instances is there once for each.
 - An instance is known by its `url`, in the one form it is stored in: lower case scheme and host, no trailing slash.
-- An instance's area is a country, ISO 3166-1 alpha-2 (`ES`), and optionally one of its top level regions, ISO 3166-2 (`ES-GA`), from `/api/v1/areas`. Its names come in English and Spanish under `area`.
+- An instance's area is a country, ISO 3166-1 alpha-2 (`ES`), and optionally one of its top level regions, ISO 3166-2 (`ES-GA`), from `/api/v1/areas`. Its names come in each language of the site under `area`.
 - Names, roles, channels and everything else about a node are text from the meshes, written by whoever set the node up: never HTML to trust.
 
 ## Caching

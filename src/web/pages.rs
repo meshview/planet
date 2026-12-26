@@ -14,6 +14,7 @@
 //! `assets/lang/<code>.json`. All of it is built into the binary.
 
 use super::AppState;
+use crate::areas::{Areas, Language};
 use crate::config::Config;
 use anyhow::{Context as _, anyhow};
 use axum::Router;
@@ -26,8 +27,8 @@ use axum::http::{StatusCode, Uri};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
 use rust_embed::RustEmbed;
-use std::collections::HashMap;
 use std::collections::hash_map::DefaultHasher;
+use std::collections::{BTreeMap, HashMap};
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 use tera::{Context, Kwargs, State, Tera};
@@ -46,7 +47,7 @@ struct Catalogs;
 
 /// The languages there are pages in. English is the one the templates are
 /// written in, and needs no catalog.
-pub const LANGUAGES: [&str; 2] = ["en", "es"];
+pub const LANGUAGES: [&str; 4] = ["en", "es", "gl", "pt"];
 
 /// Where each page is served, and its template.
 const ROUTES: [(&str, &str); 4] = [
@@ -105,6 +106,14 @@ fn tera(config: &Config, code: &str) -> anyhow::Result<Tera> {
     let globals = tera.global_context();
     globals.insert("ui_language", code);
     globals.insert("ui_translations", translations.as_ref());
+    // The countries by code, for the browsers that cannot name them.
+    let named_in = Language::from_code(code).unwrap_or(Language::English);
+    let countries: BTreeMap<&str, &str> = Areas::get()
+        .countries()
+        .iter()
+        .map(|country| (country.code.as_str(), country.name(named_in)))
+        .collect();
+    globals.insert("country_names", &countries);
     let build = super::current_version();
     globals.insert("build_version", build.version);
     globals.insert(
@@ -435,6 +444,7 @@ impl Pages {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeSet;
 
     fn headers(pairs: &[(&'static str, &'static str)]) -> HeaderMap {
         pairs
@@ -456,6 +466,20 @@ mod tests {
             language(
                 &uri("/"),
                 &headers(&[("accept-language", "gl-ES,es;q=0.9,en;q=0.8")])
+            ),
+            ("gl", false)
+        );
+        assert_eq!(
+            language(
+                &uri("/"),
+                &headers(&[("accept-language", "pt-BR,en;q=0.8")])
+            ),
+            ("pt", false)
+        );
+        assert_eq!(
+            language(
+                &uri("/"),
+                &headers(&[("accept-language", "eu,es;q=0.9,en;q=0.8")])
             ),
             ("es", false)
         );
@@ -583,6 +607,15 @@ mod tests {
         }
         let spanish = &rendered.pages[&("instances.html", "es")].html;
         assert!(spanish.contains("Instancias"));
+    }
+
+    #[test]
+    fn every_language_has_every_text() {
+        let texts = |code: &str| catalog(code).into_keys().collect::<BTreeSet<_>>();
+        let spanish = texts("es");
+        for code in LANGUAGES.into_iter().filter(|code| *code != "en") {
+            assert_eq!(texts(code), spanish, "{code}");
+        }
     }
 
     #[tokio::test]

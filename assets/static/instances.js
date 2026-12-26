@@ -4,7 +4,7 @@
 (() => {
     "use strict";
 
-    const language = MeshI18n.language;
+    const {language, locale} = MeshI18n;
     const areaOf = instance => instance.area[language] || instance.area.en;
     const hostOf = url => { try { const u = new URL(url); return u.host + u.pathname.replace(/\/$/, ""); } catch { return url; } };
     // Collections are hours apart: one that failed since the latest good one is
@@ -24,7 +24,7 @@
         if (!start) return `<span class="trend-flat">—</span>`;
         const change = (end - start) / start * 100;
         const rounded = Math.round(change * 10) / 10;
-        const text = `${rounded > 0 ? "+" : ""}${new Intl.NumberFormat(language, {maximumFractionDigits: 1}).format(rounded)} %`;
+        const text = `${rounded > 0 ? "+" : ""}${new Intl.NumberFormat(locale, {maximumFractionDigits: 1}).format(rounded)} %`;
         const kind = rounded > 0 ? "trend-up" : rounded < 0 ? "trend-down" : "trend-flat";
         return `<span class="${kind}" title="${escapeHtml(MeshI18n.t("{from} to {to} nodes", {from: formatNumber(start), to: formatNumber(end)}))}">${escapeHtml(text)}</span>`;
     }
@@ -72,7 +72,7 @@
     // Sorting by a column. Whatever the column, the instances that answer come
     // first, then those that did not answer the latest time, then those that
     // are offline; without a column, the list is in the server's order.
-    const collator = new Intl.Collator(language, {numeric: true, sensitivity: "base"});
+    const collator = new Intl.Collator(locale, {numeric: true, sensitivity: "base"});
     const trendOf = instance => {
         const {start_count: start, end_count: end} = instance.trend_30d;
         return start ? (end - start) / start : null;
@@ -233,11 +233,11 @@
         return days;
     }
 
-    const dayFormat = new Intl.DateTimeFormat(language, {dateStyle: "medium", timeZone: "UTC"});
-    const formatDay = date => dayFormat.format(new Date(`${date}T00:00:00Z`));
+    const dayFormat = new Intl.DateTimeFormat(locale, {dateStyle: "medium", timeZone: "UTC"});
+    const formatDay = date => MeshI18n.named(dayFormat.format(new Date(`${date}T00:00:00Z`)));
     // On the axis, without the year, which the tooltip says.
-    const shortDayFormat = new Intl.DateTimeFormat(language, {day: "numeric", month: "short", timeZone: "UTC"});
-    const shortDay = date => shortDayFormat.format(new Date(`${date}T00:00:00Z`));
+    const shortDayFormat = new Intl.DateTimeFormat(locale, {day: "numeric", month: "short", timeZone: "UTC"});
+    const shortDay = date => MeshI18n.named(shortDayFormat.format(new Date(`${date}T00:00:00Z`)));
 
     // One button for each line, to hide it or show it again.
     function drawLegend() {

@@ -235,6 +235,8 @@ impl Notice {
                 "area": {
                     "en": self.area(Language::English),
                     "es": self.area(Language::Spanish),
+                    "gl": self.area(Language::Galician),
+                    "pt": self.area(Language::Portuguese),
                 },
                 "version": self.version,
                 "flavor": self.flavor,

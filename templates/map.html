@@ -185,5 +185,6 @@ html.mesh-kiosk,.mesh-kiosk body { width:100%; height:100%; overflow:hidden; }
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/map.js"></script>
+{% if ui_language == "gl" %}<script>window.meshCountries = {{ country_names | tojson }};</script>
+{% endif %}<script src="/static/map.js"></script>
 {% endblock %}

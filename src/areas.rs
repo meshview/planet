@@ -19,14 +19,31 @@ use std::sync::LazyLock;
 pub enum Language {
     English,
     Spanish,
+    Galician,
+    Portuguese,
 }
 
 impl Language {
+    pub const ALL: [Self; 4] = [
+        Self::English,
+        Self::Spanish,
+        Self::Galician,
+        Self::Portuguese,
+    ];
+
     pub fn code(self) -> &'static str {
         match self {
             Self::English => "en",
             Self::Spanish => "es",
+            Self::Galician => "gl",
+            Self::Portuguese => "pt",
         }
+    }
+
+    pub fn from_code(code: &str) -> Option<Self> {
+        Self::ALL
+            .into_iter()
+            .find(|language| language.code() == code)
     }
 }
 
@@ -186,8 +203,10 @@ mod tests {
         assert!(areas.countries().len() > 240);
         for country in areas.countries() {
             assert_eq!(country.code.len(), 2, "{}", country.code);
-            assert!(country.names.contains_key("en"), "{}", country.code);
-            assert!(country.names.contains_key("es"), "{}", country.code);
+            for language in Language::ALL {
+                let code = language.code();
+                assert!(country.names.contains_key(code), "{} {code}", country.code);
+            }
             for region in &country.regions {
                 assert!(
                     region.code.starts_with(&format!("{}-", country.code)),
@@ -235,6 +254,11 @@ mod tests {
             "Galicia, España"
         );
         assert_eq!(areas.label("US", None, Language::Spanish), "Estados Unidos");
+        assert_eq!(
+            areas.label("DE", Some("DE-HE"), Language::Galician),
+            "Hessen, Alemaña"
+        );
+        assert_eq!(areas.label("DE", None, Language::Portuguese), "Alemanha");
         assert_eq!(
             areas.label("ZZ", Some("ZZ-Q"), Language::English),
             "ZZ-Q, ZZ"

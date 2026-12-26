@@ -5,10 +5,10 @@
 
 An area is a country (ISO 3166-1) and, optionally, one of its top level
 subdivisions (ISO 3166-2). Both come from Debian's iso-codes, which is also
-where the Spanish country names come from. Subdivisions keep their ISO name,
-which is the local one ("Catalunya", "Hessen") in both languages: iso-codes'
-Spanish catalogue for them is mostly fuzzy guesses, and a wrong name is worse
-than an untranslated one.
+where the translated country names come from, but for a few corrected here.
+Subdivisions keep their ISO name, which is the local one ("Catalunya",
+"Hessen") in every language: iso-codes' Spanish catalogue for them is mostly
+fuzzy guesses, and a wrong name is worse than an untranslated one.
 
 Usage: update-areas.py <iso-codes source tree> [output]
 
@@ -22,7 +22,36 @@ import re
 import sys
 from pathlib import Path
 
-LANGUAGES = ["es"]
+LANGUAGES = ["es", "gl", "pt"]
+
+# What a catalogue lacks, has out of date or misspells, by country code.
+CORRECTIONS = {
+    "es": {
+        "CI": "Costa de Marfil",
+        "DZ": "Argelia",
+        "NE": "Níger",
+        "SR": "Surinam",
+        "TN": "Túnez",
+    },
+    "gl": {
+        "CV": "Cabo Verde",
+        "IN": "India",
+        "IR": "Irán",
+        "KP": "Corea do Norte",
+        "KR": "Corea do Sur",
+        "LA": "Laos",
+        "MK": "Macedonia do Norte",
+        "SY": "Siria",
+        "SZ": "Eswatini",
+        "TR": "Turquía",
+        "TZ": "Tanzania",
+        "VN": "Vietnam",
+    },
+    "pt": {
+        "CW": "Curaçau",
+        "SZ": "Essuatíni",
+    },
+}
 
 
 def read_po(path):
@@ -103,7 +132,8 @@ def main():
         name = country.get("common_name", country["name"])
         names = {"en": name}
         for language, catalogue in catalogues.items():
-            names[language] = catalogue.get(name, name)
+            names[language] = CORRECTIONS[language].get(
+                country["alpha_2"], catalogue.get(name, name))
         areas.append({
             "code": country["alpha_2"],
             "names": names,

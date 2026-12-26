@@ -44,8 +44,8 @@ visitor is ever shown as text. The administrator can be told of each one, and
 of instances going offline, coming back or being deleted, by a webhook, ntfy,
 Discord, Slack, Matrix or Telegram.
 
-The site is in English and Spanish, in light and dark, and its API is
-documented at `/api/docs`.
+The site is in English, Spanish, Galician and Portuguese, in light and dark, and
+its API is documented at `/api/docs`.
 
 ## Running it
 

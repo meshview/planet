@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Meshview Rust Planet">
     <meta property="og:title" content="{{ preview_title }}">
     <meta property="og:description" content="{{ description }}">
-    <meta property="og:locale" content="{% if ui_language == "es" %}es_ES{% else %}en_US{% endif %}">
+    <meta property="og:locale" content="{% if ui_language == "es" %}es_ES{% elif ui_language == "gl" %}gl_ES{% elif ui_language == "pt" %}pt_PT{% else %}en_US{% endif %}">
     <meta property="og:image" content="{{ preview_origin }}/static/og.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -137,6 +137,8 @@
                 <option value="">{{ "The browser's" | tr }}</option>
                 <option value="en" lang="en">English</option>
                 <option value="es" lang="es">Español</option>
+                <option value="gl" lang="gl">Galego</option>
+                <option value="pt" lang="pt">Português</option>
             </select>
         </fieldset>
         <p class="mesh-prefs-note">{{ "Kept in this browser only." | tr }}</p>
@@ -244,19 +246,19 @@ meshDialog(document.getElementById("mesh-about"), document.getElementById("site-
 })();
 
 // Numbers and moments in the page's language.
-window.formatNumber = value => new Intl.NumberFormat(MeshI18n.language).format(value);
-window.formatMoment = seconds => new Date(seconds * 1000).toLocaleString(MeshI18n.language, {
+window.formatNumber = value => new Intl.NumberFormat(MeshI18n.locale).format(value);
+window.formatMoment = seconds => MeshI18n.named(new Date(seconds * 1000).toLocaleString(MeshI18n.locale, {
     year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
-});
+}));
 // How long ago, roughly, in the page's language.
 window.formatAgo = seconds => {
-    const relative = new Intl.RelativeTimeFormat(MeshI18n.language, {numeric: "auto"});
+    const relative = new Intl.RelativeTimeFormat(MeshI18n.locale, {numeric: "auto"});
     const diff = seconds - Date.now() / 1000;
     const units = [["day", 86400], ["hour", 3600], ["minute", 60]];
     for (const [unit, size] of units) {
-        if (Math.abs(diff) >= size) return relative.format(Math.round(diff / size), unit);
+        if (Math.abs(diff) >= size) return MeshI18n.named(relative.format(Math.round(diff / size), unit));
     }
-    return relative.format(0, "minute");
+    return MeshI18n.named(relative.format(0, "minute"));
 };
 </script>
 {% block scripts %}{% endblock %}

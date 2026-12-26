@@ -121,8 +121,10 @@ impl Documents {
                     .replace('>', "\\u003e")
                     .replace('&', "\\u0026")
                     .replace('\'', "\\u0027");
+                // Scalar's own page has no Galician: Spanish is the nearest.
+                let locale = if code == "gl" { "es" } else { code };
                 let page = SCALAR_HTML
-                    .replace("$locale", code)
+                    .replace("$locale", locale)
                     .replace("$spec", &inline);
                 (code, (bytes::Bytes::from(json), page))
             })

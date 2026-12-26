@@ -191,6 +191,10 @@ pub struct AreaNames {
     pub en: String,
     #[schema(example = "Galicia, España")]
     pub es: String,
+    #[schema(example = "Galicia, España")]
+    pub gl: String,
+    #[schema(example = "Galicia, Espanha")]
+    pub pt: String,
 }
 
 impl AreaNames {
@@ -199,6 +203,8 @@ impl AreaNames {
         Self {
             en: areas.label(country, region, Language::English),
             es: areas.label(country, region, Language::Spanish),
+            gl: areas.label(country, region, Language::Galician),
+            pt: areas.label(country, region, Language::Portuguese),
         }
     }
 }
@@ -669,7 +675,7 @@ pub struct AreaList {
     path = "/areas",
     tag = "instances",
     params(
-        ("lang" = Option<String>, Query, description = "`en` or `es`. Default `en`."),
+        ("lang" = Option<String>, Query, description = "`en`, `es`, `gl` or `pt`. Default `en`."),
     ),
     responses(
         (status = 200, description = "The areas", body = AreaList),
@@ -678,18 +684,14 @@ pub struct AreaList {
     )
 )]
 pub async fn areas(params: Params, headers: HeaderMap) -> Result<Response, ApiError> {
-    static ENGLISH: OnceLock<super::cache::Entry> = OnceLock::new();
-    static SPANISH: OnceLock<super::cache::Entry> = OnceLock::new();
-    let (language, cell) = match params.text("lang").as_deref() {
-        None | Some("en") => (Language::English, &ENGLISH),
-        Some("es") => (Language::Spanish, &SPANISH),
-        Some(other) => {
-            return Err(ApiError::bad_request(format!(
-                "there are no names in {other:?}: en or es"
-            )));
-        }
-    };
-    let entry = cell.get_or_init(|| {
+    static LISTS: [OnceLock<super::cache::Entry>; Language::ALL.len()] =
+        [const { OnceLock::new() }; Language::ALL.len()];
+    let asked = params.text("lang");
+    let code = asked.as_deref().unwrap_or("en");
+    let language = Language::from_code(code).ok_or_else(|| {
+        ApiError::bad_request(format!("there are no names in {code:?}: en, es, gl or pt"))
+    })?;
+    let entry = LISTS[language as usize].get_or_init(|| {
         let list = area_list(language);
         super::cache::Entry::new(
             serde_json::to_vec(&list).expect("areas serialise"),

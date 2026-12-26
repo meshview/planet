@@ -65,11 +65,15 @@
         return [lat + dLat, lon + dLon];
     }
 
+    // The page brings the names where the browser may have none: Chrome has no
+    // Galician.
     const regionNames = (() => {
-        try { return new Intl.DisplayNames([MeshI18n.language], {type: "region"}); }
-        catch { return null; }
+        try {
+            return Intl.DisplayNames.supportedLocalesOf([MeshI18n.language]).length
+                ? new Intl.DisplayNames([MeshI18n.language], {type: "region"}) : null;
+        } catch { return null; }
     })();
-    const countryName = code => regionNames?.of(code) || code;
+    const countryName = code => regionNames?.of(code) || window.meshCountries?.[code] || code;
     const hostOf = url => { try { return new URL(url).host + new URL(url).pathname.replace(/\/$/, ""); } catch { return url; } };
 
     // The state of the page.
@@ -471,7 +475,7 @@
         };
         const countries = [...new Set(online.map(instance => instance.country))]
             .map(code => [code, countryName(code)])
-            .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.language));
+            .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.locale));
         countrySelect.replaceChildren(countrySelect.options[0], ...countries.map(([code, name]) => new Option(name, code)));
         keep(countrySelect, params.get("country") || "");
         // The network to choose from only when instances of both are online.
@@ -491,7 +495,7 @@
             .filter(instance => instance.status === "online" && (!country || instance.country === country)
                 && (!network || (instance.network || "meshtastic") === network))
             .map(instance => [instance.url, `${instance.area[MeshI18n.language] || instance.area.en} · ${hostOf(instance.url)}`])
-            .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.language));
+            .sort((a, b) => a[1].localeCompare(b[1], MeshI18n.locale));
         instanceSelect.replaceChildren(instanceSelect.options[0], ...choices.map(([url, name]) => new Option(name, url)));
         if (choices.some(([url]) => url === current)) instanceSelect.value = current;
     }

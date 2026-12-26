@@ -153,7 +153,7 @@
     // ECharts' own tooltips in that shape too, numbers in the page's language.
     const number = value => {
         const v = Array.isArray(value) ? value[value.length - 1] : value;
-        return typeof v === 'number' ? v.toLocaleString(window.MeshI18n?.language || undefined) : v;
+        return typeof v === 'number' ? v.toLocaleString(window.MeshI18n?.locale || undefined) : v;
     };
     // A chart's valueFormatter, if it has one, writes the values. A series
     // without a name has one ECharts makes up ("series0"): it shows none.
@@ -161,8 +161,8 @@
     // On a time axis, the moment in the page's language; a series with nothing
     // at that moment has no row.
     const moment = p => p?.axisType?.endsWith('time') && Number.isFinite(+p.axisValue)
-        ? new Date(+p.axisValue).toLocaleString(window.MeshI18n?.language || undefined,
-            {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})
+        ? (window.MeshI18n?.named ?? String)(new Date(+p.axisValue).toLocaleString(window.MeshI18n?.locale || undefined,
+            {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))
         : p?.axisValueLabel;
     const empty = value => value == null || (Array.isArray(value) && value[value.length - 1] == null);
     const axisTip = (params, format = number) => {

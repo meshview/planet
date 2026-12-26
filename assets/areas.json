@@ -6,7 +6,9 @@
    "code": "AD",
    "names": {
     "en": "Andorra",
-    "es": "Andorra"
+    "es": "Andorra",
+    "gl": "Andorra",
+    "pt": "Andorra"
    },
    "regions": [
     {
@@ -43,7 +45,9 @@
    "code": "AE",
    "names": {
     "en": "United Arab Emirates",
-    "es": "Emiratos Árabes Unidos"
+    "es": "Emiratos Árabes Unidos",
+    "gl": "Emiratos Árabes Unidos",
+    "pt": "Emirados Árabes Unidos"
    },
    "regions": [
     {
@@ -80,7 +84,9 @@
    "code": "AF",
    "names": {
     "en": "Afghanistan",
-    "es": "Afganistán"
+    "es": "Afganistán",
+    "gl": "Afganistán",
+    "pt": "Afeganistão"
    },
    "regions": [
     {
@@ -225,7 +231,9 @@
    "code": "AG",
    "names": {
     "en": "Antigua and Barbuda",
-    "es": "Antigua y Barbuda"
+    "es": "Antigua y Barbuda",
+    "gl": "Antiga e Barbuda",
+    "pt": "Antígua e Barbuda"
    },
    "regions": [
     {
@@ -266,7 +274,9 @@
    "code": "AI",
    "names": {
     "en": "Anguilla",
-    "es": "Anguila"
+    "es": "Anguila",
+    "gl": "Anguila",
+    "pt": "Anguilla"
    },
    "regions": []
   },
@@ -274,7 +284,9 @@
    "code": "AL",
    "names": {
     "en": "Albania",
-    "es": "Albania"
+    "es": "Albania",
+    "gl": "Albania",
+    "pt": "Albânia"
    },
    "regions": [
     {
@@ -331,7 +343,9 @@
    "code": "AM",
    "names": {
     "en": "Armenia",
-    "es": "Armenia"
+    "es": "Armenia",
+    "gl": "Armenia",
+    "pt": "Arménia"
    },
    "regions": [
     {
@@ -384,7 +398,9 @@
    "code": "AO",
    "names": {
     "en": "Angola",
-    "es": "Angola"
+    "es": "Angola",
+    "gl": "Angola",
+    "pt": "Angola"
    },
    "regions": [
     {
@@ -465,7 +481,9 @@
    "code": "AQ",
    "names": {
     "en": "Antarctica",
-    "es": "Antártida"
+    "es": "Antártida",
+    "gl": "Antártida",
+    "pt": "Antártida"
    },
    "regions": []
   },
@@ -473,7 +491,9 @@
    "code": "AR",
    "names": {
     "en": "Argentina",
-    "es": "Argentina"
+    "es": "Argentina",
+    "gl": "Arxentina",
+    "pt": "Argentina"
    },
    "regions": [
     {
@@ -578,7 +598,9 @@
    "code": "AS",
    "names": {
     "en": "American Samoa",
-    "es": "Samoa Estadounidense"
+    "es": "Samoa Estadounidense",
+    "gl": "Samoa Americana",
+    "pt": "Samoa Americana"
    },
    "regions": []
   },
@@ -586,7 +608,9 @@
    "code": "AT",
    "names": {
     "en": "Austria",
-    "es": "Austria"
+    "es": "Austria",
+    "gl": "Austria",
+    "pt": "Áustria"
    },
    "regions": [
     {
@@ -631,7 +655,9 @@
    "code": "AU",
    "names": {
     "en": "Australia",
-    "es": "Australia"
+    "es": "Australia",
+    "gl": "Australia",
+    "pt": "Austrália"
    },
    "regions": [
     {
@@ -672,7 +698,9 @@
    "code": "AW",
    "names": {
     "en": "Aruba",
-    "es": "Aruba"
+    "es": "Aruba",
+    "gl": "Aruba",
+    "pt": "Aruba"
    },
    "regions": []
   },
@@ -680,7 +708,9 @@
    "code": "AX",
    "names": {
     "en": "Åland Islands",
-    "es": "Islas Äland"
+    "es": "Islas Äland",
+    "gl": "Illas Åland",
+    "pt": "Ilhas Alanda"
    },
    "regions": []
   },
@@ -688,7 +718,9 @@
    "code": "AZ",
    "names": {
     "en": "Azerbaijan",
-    "es": "Azerbaiyán"
+    "es": "Azerbaiyán",
+    "gl": "Acerbaixán",
+    "pt": "Azerbaijão"
    },
    "regions": [
     {
@@ -977,7 +1009,9 @@
    "code": "BA",
    "names": {
     "en": "Bosnia and Herzegovina",
-    "es": "Bosnia y Herzegovina"
+    "es": "Bosnia y Herzegovina",
+    "gl": "Bosnia e Hercegovina",
+    "pt": "Bósnia e Herzegovina"
    },
    "regions": [
     {
@@ -998,7 +1032,9 @@
    "code": "BB",
    "names": {
     "en": "Barbados",
-    "es": "Barbados"
+    "es": "Barbados",
+    "gl": "Barbados",
+    "pt": "Barbados"
    },
    "regions": [
     {
@@ -1051,7 +1087,9 @@
    "code": "BD",
    "names": {
     "en": "Bangladesh",
-    "es": "Bangladés"
+    "es": "Bangladés",
+    "gl": "Bangladesh",
+    "pt": "Bangladeche"
    },
    "regions": [
     {
@@ -1092,7 +1130,9 @@
    "code": "BE",
    "names": {
     "en": "Belgium",
-    "es": "Bélgica"
+    "es": "Bélgica",
+    "gl": "Bélxica",
+    "pt": "Bélgica"
    },
    "regions": [
     {
@@ -1113,7 +1153,9 @@
    "code": "BF",
    "names": {
     "en": "Burkina Faso",
-    "es": "Burquina Faso"
+    "es": "Burquina Faso",
+    "gl": "Burquina Faso",
+    "pt": "Burkina Faso"
    },
    "regions": [
     {
@@ -1174,7 +1216,9 @@
    "code": "BG",
    "names": {
     "en": "Bulgaria",
-    "es": "Bulgaria"
+    "es": "Bulgaria",
+    "gl": "Bulgaria",
+    "pt": "Bulgária"
    },
    "regions": [
     {
@@ -1295,7 +1339,9 @@
    "code": "BH",
    "names": {
     "en": "Bahrain",
-    "es": "Baréin"
+    "es": "Baréin",
+    "gl": "Bahrein",
+    "pt": "Barém"
    },
    "regions": [
     {
@@ -1320,7 +1366,9 @@
    "code": "BI",
    "names": {
     "en": "Burundi",
-    "es": "Burundi"
+    "es": "Burundi",
+    "gl": "Burundi",
+    "pt": "Burundi"
    },
    "regions": [
     {
@@ -1401,7 +1449,9 @@
    "code": "BJ",
    "names": {
     "en": "Benin",
-    "es": "Benín"
+    "es": "Benín",
+    "gl": "Benin",
+    "pt": "Benim"
    },
    "regions": [
     {
@@ -1458,7 +1508,9 @@
    "code": "BL",
    "names": {
     "en": "Saint Barthélemy",
-    "es": "San Bartolomé"
+    "es": "San Bartolomé",
+    "gl": "San Bartolomé",
+    "pt": "Saint Barthélemy"
    },
    "regions": []
   },
@@ -1466,7 +1518,9 @@
    "code": "BM",
    "names": {
     "en": "Bermuda",
-    "es": "Islas Bermudas"
+    "es": "Islas Bermudas",
+    "gl": "Illas Bermudas",
+    "pt": "Bermudas"
    },
    "regions": []
   },
@@ -1474,7 +1528,9 @@
    "code": "BN",
    "names": {
     "en": "Brunei Darussalam",
-    "es": "Brunei Darussalam"
+    "es": "Brunei Darussalam",
+    "gl": "Brunei Darussalam",
+    "pt": "Brunei"
    },
    "regions": [
     {
@@ -1499,7 +1555,9 @@
    "code": "BO",
    "names": {
     "en": "Bolivia",
-    "es": "Bolivia"
+    "es": "Bolivia",
+    "gl": "Bolivia",
+    "pt": "Bolívia"
    },
    "regions": [
     {
@@ -1544,7 +1602,9 @@
    "code": "BQ",
    "names": {
     "en": "Bonaire, Sint Eustatius and Saba",
-    "es": "Islas BES (Caribe Neerlandés)"
+    "es": "Islas BES (Caribe Neerlandés)",
+    "gl": "Bonaire, San Eustaquio e Saba",
+    "pt": "Bonaire, Santo Eustáquio e Saba"
    },
    "regions": [
     {
@@ -1565,7 +1625,9 @@
    "code": "BR",
    "names": {
     "en": "Brazil",
-    "es": "Brasil"
+    "es": "Brasil",
+    "gl": "Brasil",
+    "pt": "Brasil"
    },
    "regions": [
     {
@@ -1682,7 +1744,9 @@
    "code": "BS",
    "names": {
     "en": "Bahamas",
-    "es": "Bahamas"
+    "es": "Bahamas",
+    "gl": "Bahamas",
+    "pt": "Bahamas"
    },
    "regions": [
     {
@@ -1819,7 +1883,9 @@
    "code": "BT",
    "names": {
     "en": "Bhutan",
-    "es": "Bután"
+    "es": "Bután",
+    "gl": "Bután",
+    "pt": "Butão"
    },
    "regions": [
     {
@@ -1908,7 +1974,9 @@
    "code": "BV",
    "names": {
     "en": "Bouvet Island",
-    "es": "Isla Bouvet"
+    "es": "Isla Bouvet",
+    "gl": "Illa Bouvet",
+    "pt": "Ilha Bouvet"
    },
    "regions": []
   },
@@ -1916,7 +1984,9 @@
    "code": "BW",
    "names": {
     "en": "Botswana",
-    "es": "Botsuana"
+    "es": "Botsuana",
+    "gl": "Botsuana",
+    "pt": "Botsuana"
    },
    "regions": [
     {
@@ -1989,7 +2059,9 @@
    "code": "BY",
    "names": {
     "en": "Belarus",
-    "es": "Bielorrusia"
+    "es": "Bielorrusia",
+    "gl": "Bielorrusia",
+    "pt": "Bielorússia"
    },
    "regions": [
     {
@@ -2026,7 +2098,9 @@
    "code": "BZ",
    "names": {
     "en": "Belize",
-    "es": "Belice"
+    "es": "Belice",
+    "gl": "Belice",
+    "pt": "Belize"
    },
    "regions": [
     {
@@ -2059,7 +2133,9 @@
    "code": "CA",
    "names": {
     "en": "Canada",
-    "es": "Canadá"
+    "es": "Canadá",
+    "gl": "Canadá",
+    "pt": "Canadá"
    },
    "regions": [
     {
@@ -2120,7 +2196,9 @@
    "code": "CC",
    "names": {
     "en": "Cocos (Keeling) Islands",
-    "es": "Islas Cocos (Keeling)"
+    "es": "Islas Cocos (Keeling)",
+    "gl": "Illas Cocos (Keeling)",
+    "pt": "Ilhas Cocos"
    },
    "regions": []
   },
@@ -2128,7 +2206,9 @@
    "code": "CD",
    "names": {
     "en": "Congo, The Democratic Republic of the",
-    "es": "Congo, República Democrática del"
+    "es": "Congo, República Democrática del",
+    "gl": "Congo, República Democrática do",
+    "pt": "Congo, República Democrática do"
    },
    "regions": [
     {
@@ -2241,7 +2321,9 @@
    "code": "CF",
    "names": {
     "en": "Central African Republic",
-    "es": "República Centroafricana"
+    "es": "República Centroafricana",
+    "gl": "República Centroafricana",
+    "pt": "República Centro-Africana"
    },
    "regions": [
     {
@@ -2318,7 +2400,9 @@
    "code": "CG",
    "names": {
     "en": "Congo",
-    "es": "Congo"
+    "es": "Congo",
+    "gl": "Congo",
+    "pt": "Congo"
    },
    "regions": [
     {
@@ -2375,7 +2459,9 @@
    "code": "CH",
    "names": {
     "en": "Switzerland",
-    "es": "Suiza"
+    "es": "Suiza",
+    "gl": "Suíza",
+    "pt": "Suíça"
    },
    "regions": [
     {
@@ -2488,7 +2574,9 @@
    "code": "CI",
    "names": {
     "en": "Côte d'Ivoire",
-    "es": "Costa de Marfíl"
+    "es": "Costa de Marfil",
+    "gl": "Costa de Marfín",
+    "pt": "Costa do Marfim"
    },
    "regions": [
     {
@@ -2553,7 +2641,9 @@
    "code": "CK",
    "names": {
     "en": "Cook Islands",
-    "es": "Islas Cook"
+    "es": "Islas Cook",
+    "gl": "Illas Cook",
+    "pt": "Ilhas Cook"
    },
    "regions": []
   },
@@ -2561,7 +2651,9 @@
    "code": "CL",
    "names": {
     "en": "Chile",
-    "es": "Chile"
+    "es": "Chile",
+    "gl": "Chile",
+    "pt": "Chile"
    },
    "regions": [
     {
@@ -2634,7 +2726,9 @@
    "code": "CM",
    "names": {
     "en": "Cameroon",
-    "es": "Camerún"
+    "es": "Camerún",
+    "gl": "Camerún",
+    "pt": "Camarões"
    },
    "regions": [
     {
@@ -2683,7 +2777,9 @@
    "code": "CN",
    "names": {
     "en": "China",
-    "es": "China"
+    "es": "China",
+    "gl": "China",
+    "pt": "China"
    },
    "regions": [
     {
@@ -2828,7 +2924,9 @@
    "code": "CO",
    "names": {
     "en": "Colombia",
-    "es": "Colombia"
+    "es": "Colombia",
+    "gl": "Colombia",
+    "pt": "Colômbia"
    },
    "regions": [
     {
@@ -2969,7 +3067,9 @@
    "code": "CR",
    "names": {
     "en": "Costa Rica",
-    "es": "Costa Rica"
+    "es": "Costa Rica",
+    "gl": "Costa Rica",
+    "pt": "Costa Rica"
    },
    "regions": [
     {
@@ -3006,7 +3106,9 @@
    "code": "CU",
    "names": {
     "en": "Cuba",
-    "es": "Cuba"
+    "es": "Cuba",
+    "gl": "Cuba",
+    "pt": "Cuba"
    },
    "regions": [
     {
@@ -3079,7 +3181,9 @@
    "code": "CV",
    "names": {
     "en": "Cabo Verde",
-    "es": "Cabo Verde"
+    "es": "Cabo Verde",
+    "gl": "Cabo Verde",
+    "pt": "Cabo Verde"
    },
    "regions": [
     {
@@ -3096,7 +3200,9 @@
    "code": "CW",
    "names": {
     "en": "Curaçao",
-    "es": "Curazao"
+    "es": "Curazao",
+    "gl": "Curaçao",
+    "pt": "Curaçau"
    },
    "regions": []
   },
@@ -3104,7 +3210,9 @@
    "code": "CX",
    "names": {
     "en": "Christmas Island",
-    "es": "Isla de Navidad"
+    "es": "Isla de Navidad",
+    "gl": "Illa Christmas",
+    "pt": "Ilha Natal"
    },
    "regions": []
   },
@@ -3112,7 +3220,9 @@
    "code": "CY",
    "names": {
     "en": "Cyprus",
-    "es": "Chipre"
+    "es": "Chipre",
+    "gl": "Chipre",
+    "pt": "Chipre"
    },
    "regions": [
     {
@@ -3145,7 +3255,9 @@
    "code": "CZ",
    "names": {
     "en": "Czechia",
-    "es": "Chequia"
+    "es": "Chequia",
+    "gl": "Chequia",
+    "pt": "Chéquia"
    },
    "regions": [
     {
@@ -3210,7 +3322,9 @@
    "code": "DE",
    "names": {
     "en": "Germany",
-    "es": "Alemania"
+    "es": "Alemania",
+    "gl": "Alemaña",
+    "pt": "Alemanha"
    },
    "regions": [
     {
@@ -3283,7 +3397,9 @@
    "code": "DJ",
    "names": {
     "en": "Djibouti",
-    "es": "Yibuti"
+    "es": "Yibuti",
+    "gl": "Xibutí",
+    "pt": "Djibouti"
    },
    "regions": [
     {
@@ -3316,7 +3432,9 @@
    "code": "DK",
    "names": {
     "en": "Denmark",
-    "es": "Dinamarca"
+    "es": "Dinamarca",
+    "gl": "Dinamarca",
+    "pt": "Dinamarca"
    },
    "regions": [
     {
@@ -3345,7 +3463,9 @@
    "code": "DM",
    "names": {
     "en": "Dominica",
-    "es": "Dominica"
+    "es": "Dominica",
+    "gl": "Dominica",
+    "pt": "Dominica"
    },
    "regions": [
     {
@@ -3394,7 +3514,9 @@
    "code": "DO",
    "names": {
     "en": "Dominican Republic",
-    "es": "República Dominicana"
+    "es": "República Dominicana",
+    "gl": "República Dominicana",
+    "pt": "República Dominicana"
    },
    "regions": [
     {
@@ -3443,7 +3565,9 @@
    "code": "DZ",
    "names": {
     "en": "Algeria",
-    "es": "Algeria"
+    "es": "Argelia",
+    "gl": "Alxeria",
+    "pt": "Argélia"
    },
    "regions": [
     {
@@ -3684,7 +3808,9 @@
    "code": "EC",
    "names": {
     "en": "Ecuador",
-    "es": "Ecuador"
+    "es": "Ecuador",
+    "gl": "Ecuador",
+    "pt": "Equador"
    },
    "regions": [
     {
@@ -3789,7 +3915,9 @@
    "code": "EE",
    "names": {
     "en": "Estonia",
-    "es": "Estonia"
+    "es": "Estonia",
+    "gl": "Estonia",
+    "pt": "Estónia"
    },
    "regions": [
     {
@@ -3858,7 +3986,9 @@
    "code": "EG",
    "names": {
     "en": "Egypt",
-    "es": "Egipto"
+    "es": "Egipto",
+    "gl": "Exipto",
+    "pt": "Egito"
    },
    "regions": [
     {
@@ -3975,7 +4105,9 @@
    "code": "EH",
    "names": {
     "en": "Western Sahara",
-    "es": "Sahara Occidental"
+    "es": "Sahara Occidental",
+    "gl": "Sahara Occidental",
+    "pt": "Saara Ocidental"
    },
    "regions": []
   },
@@ -3983,7 +4115,9 @@
    "code": "ER",
    "names": {
     "en": "Eritrea",
-    "es": "Eritrea"
+    "es": "Eritrea",
+    "gl": "Eritrea",
+    "pt": "Eritreia"
    },
    "regions": [
     {
@@ -4016,7 +4150,9 @@
    "code": "ES",
    "names": {
     "en": "Spain",
-    "es": "España"
+    "es": "España",
+    "gl": "España",
+    "pt": "Espanha"
    },
    "regions": [
     {
@@ -4101,7 +4237,9 @@
    "code": "ET",
    "names": {
     "en": "Ethiopia",
-    "es": "Etiopía"
+    "es": "Etiopía",
+    "gl": "Etiopía",
+    "pt": "Etiópia"
    },
    "regions": [
     {
@@ -4162,7 +4300,9 @@
    "code": "FI",
    "names": {
     "en": "Finland",
-    "es": "Finlandia"
+    "es": "Finlandia",
+    "gl": "Finlandia",
+    "pt": "Finlândia"
    },
    "regions": [
     {
@@ -4247,7 +4387,9 @@
    "code": "FJ",
    "names": {
     "en": "Fiji",
-    "es": "Fiyi"
+    "es": "Fiyi",
+    "gl": "Fixi",
+    "pt": "Fiji"
    },
    "regions": [
     {
@@ -4276,7 +4418,9 @@
    "code": "FK",
    "names": {
     "en": "Falkland Islands (Malvinas)",
-    "es": "Islas Falkland (Malvinas)"
+    "es": "Islas Falkland (Malvinas)",
+    "gl": "Illas Falkland (Malvinas)",
+    "pt": "Ilhas Falkland (Malvinas)"
    },
    "regions": []
   },
@@ -4284,7 +4428,9 @@
    "code": "FM",
    "names": {
     "en": "Micronesia, Federated States of",
-    "es": "Micronesia, Estados Federados de"
+    "es": "Micronesia, Estados Federados de",
+    "gl": "Micronesia, Estados Federados de",
+    "pt": "Micronésia, Estados Federados da"
    },
    "regions": [
     {
@@ -4309,7 +4455,9 @@
    "code": "FO",
    "names": {
     "en": "Faroe Islands",
-    "es": "Islas Feroe"
+    "es": "Islas Feroe",
+    "gl": "Illas Feroe",
+    "pt": "Ilhas Faroé"
    },
    "regions": []
   },
@@ -4317,7 +4465,9 @@
    "code": "FR",
    "names": {
     "en": "France",
-    "es": "Francia"
+    "es": "Francia",
+    "gl": "Francia",
+    "pt": "França"
    },
    "regions": [
     {
@@ -4430,7 +4580,9 @@
    "code": "GA",
    "names": {
     "en": "Gabon",
-    "es": "Gabón"
+    "es": "Gabón",
+    "gl": "Gabón",
+    "pt": "Gabão"
    },
    "regions": [
     {
@@ -4475,7 +4627,9 @@
    "code": "GB",
    "names": {
     "en": "United Kingdom",
-    "es": "Reino Unido"
+    "es": "Reino Unido",
+    "gl": "Reino Unido",
+    "pt": "Reino Unido"
    },
    "regions": [
     {
@@ -4500,7 +4654,9 @@
    "code": "GD",
    "names": {
     "en": "Grenada",
-    "es": "Granada"
+    "es": "Granada",
+    "gl": "Granada",
+    "pt": "Granada"
    },
    "regions": [
     {
@@ -4537,7 +4693,9 @@
    "code": "GE",
    "names": {
     "en": "Georgia",
-    "es": "Georgia"
+    "es": "Georgia",
+    "gl": "Xeorxia",
+    "pt": "Geórgia"
    },
    "regions": [
     {
@@ -4594,7 +4752,9 @@
    "code": "GF",
    "names": {
     "en": "French Guiana",
-    "es": "Guayana Francesa"
+    "es": "Guayana Francesa",
+    "gl": "Güiana Francesa",
+    "pt": "Guiana Francesa"
    },
    "regions": []
   },
@@ -4602,7 +4762,9 @@
    "code": "GG",
    "names": {
     "en": "Guernsey",
-    "es": "Guernsey"
+    "es": "Guernsey",
+    "gl": "Guernsey",
+    "pt": "Guernsey"
    },
    "regions": []
   },
@@ -4610,7 +4772,9 @@
    "code": "GH",
    "names": {
     "en": "Ghana",
-    "es": "Ghana"
+    "es": "Ghana",
+    "gl": "Ghana",
+    "pt": "Gana"
    },
    "regions": [
     {
@@ -4683,7 +4847,9 @@
    "code": "GI",
    "names": {
     "en": "Gibraltar",
-    "es": "Gibraltar"
+    "es": "Gibraltar",
+    "gl": "Xibraltar",
+    "pt": "Gibraltar"
    },
    "regions": []
   },
@@ -4691,7 +4857,9 @@
    "code": "GL",
    "names": {
     "en": "Greenland",
-    "es": "Groenlandia"
+    "es": "Groenlandia",
+    "gl": "Grenlandia",
+    "pt": "Gronelândia"
    },
    "regions": [
     {
@@ -4720,7 +4888,9 @@
    "code": "GM",
    "names": {
     "en": "Gambia",
-    "es": "Gambia"
+    "es": "Gambia",
+    "gl": "Gambia",
+    "pt": "Gâmbia"
    },
    "regions": [
     {
@@ -4753,7 +4923,9 @@
    "code": "GN",
    "names": {
     "en": "Guinea",
-    "es": "Guinea"
+    "es": "Guinea",
+    "gl": "Guinea",
+    "pt": "Guiné"
    },
    "regions": [
     {
@@ -4794,7 +4966,9 @@
    "code": "GP",
    "names": {
     "en": "Guadeloupe",
-    "es": "Guadalupe"
+    "es": "Guadalupe",
+    "gl": "Guadalupe",
+    "pt": "Guadalupe"
    },
    "regions": []
   },
@@ -4802,7 +4976,9 @@
    "code": "GQ",
    "names": {
     "en": "Equatorial Guinea",
-    "es": "Guinea Ecuatorial"
+    "es": "Guinea Ecuatorial",
+    "gl": "Guinea Ecuatorial",
+    "pt": "Guiné Equatorial"
    },
    "regions": [
     {
@@ -4819,7 +4995,9 @@
    "code": "GR",
    "names": {
     "en": "Greece",
-    "es": "Grecia"
+    "es": "Grecia",
+    "gl": "Grecia",
+    "pt": "Grécia"
    },
    "regions": [
     {
@@ -4884,7 +5062,9 @@
    "code": "GS",
    "names": {
     "en": "South Georgia and the South Sandwich Islands",
-    "es": "Islas Georgias del Sur y Sándwich del Sur"
+    "es": "Islas Georgias del Sur y Sándwich del Sur",
+    "gl": "Xeorxia do Sul e as Illas Sandwich do Sul",
+    "pt": "Ilhas Geórgia do Sul e Sandwich do Sul"
    },
    "regions": []
   },
@@ -4892,7 +5072,9 @@
    "code": "GT",
    "names": {
     "en": "Guatemala",
-    "es": "Guatemala"
+    "es": "Guatemala",
+    "gl": "Guatemala",
+    "pt": "Guatemala"
    },
    "regions": [
     {
@@ -4989,7 +5171,9 @@
    "code": "GU",
    "names": {
     "en": "Guam",
-    "es": "Guam"
+    "es": "Guam",
+    "gl": "Guam",
+    "pt": "Guam"
    },
    "regions": []
   },
@@ -4997,7 +5181,9 @@
    "code": "GW",
    "names": {
     "en": "Guinea-Bissau",
-    "es": "Guinea-Bisáu"
+    "es": "Guinea-Bisáu",
+    "gl": "Guinea-Bissau",
+    "pt": "Guiné-Bissáu"
    },
    "regions": [
     {
@@ -5022,7 +5208,9 @@
    "code": "GY",
    "names": {
     "en": "Guyana",
-    "es": "Guyana"
+    "es": "Guyana",
+    "gl": "Güiana",
+    "pt": "Guiana"
    },
    "regions": [
     {
@@ -5071,7 +5259,9 @@
    "code": "HK",
    "names": {
     "en": "Hong Kong",
-    "es": "Hong Kong"
+    "es": "Hong Kong",
+    "gl": "Hong Kong",
+    "pt": "Hong Kong"
    },
    "regions": []
   },
@@ -5079,7 +5269,9 @@
    "code": "HM",
    "names": {
     "en": "Heard Island and McDonald Islands",
-    "es": "Isla Heard e Islas McDonald"
+    "es": "Isla Heard e Islas McDonald",
+    "gl": "Illa Heard e Illas McDonald",
+    "pt": "Ilha Heard e Ilhas McDonald"
    },
    "regions": []
   },
@@ -5087,7 +5279,9 @@
    "code": "HN",
    "names": {
     "en": "Honduras",
-    "es": "Honduras"
+    "es": "Honduras",
+    "gl": "Honduras",
+    "pt": "Honduras"
    },
    "regions": [
     {
@@ -5168,7 +5362,9 @@
    "code": "HR",
    "names": {
     "en": "Croatia",
-    "es": "Croacia"
+    "es": "Croacia",
+    "gl": "Croacia",
+    "pt": "Croácia"
    },
    "regions": [
     {
@@ -5261,7 +5457,9 @@
    "code": "HT",
    "names": {
     "en": "Haiti",
-    "es": "Haití"
+    "es": "Haití",
+    "gl": "Haití",
+    "pt": "Haiti"
    },
    "regions": [
     {
@@ -5310,7 +5508,9 @@
    "code": "HU",
    "names": {
     "en": "Hungary",
-    "es": "Hungría"
+    "es": "Hungría",
+    "gl": "Hungría",
+    "pt": "Hungria"
    },
    "regions": [
     {
@@ -5491,7 +5691,9 @@
    "code": "ID",
    "names": {
     "en": "Indonesia",
-    "es": "Indonesia"
+    "es": "Indonesia",
+    "gl": "Indonesia",
+    "pt": "Indonésia"
    },
    "regions": [
     {
@@ -5528,7 +5730,9 @@
    "code": "IE",
    "names": {
     "en": "Ireland",
-    "es": "Irlanda"
+    "es": "Irlanda",
+    "gl": "Irlanda",
+    "pt": "Irlanda"
    },
    "regions": [
     {
@@ -5553,7 +5757,9 @@
    "code": "IL",
    "names": {
     "en": "Israel",
-    "es": "Israel"
+    "es": "Israel",
+    "gl": "Israel",
+    "pt": "Israel"
    },
    "regions": [
     {
@@ -5586,7 +5792,9 @@
    "code": "IM",
    "names": {
     "en": "Isle of Man",
-    "es": "Isla de Man"
+    "es": "Isla de Man",
+    "gl": "Illa de Man",
+    "pt": "Ilha de Man"
    },
    "regions": []
   },
@@ -5594,7 +5802,9 @@
    "code": "IN",
    "names": {
     "en": "India",
-    "es": "India"
+    "es": "India",
+    "gl": "India",
+    "pt": "Índia"
    },
    "regions": [
     {
@@ -5747,7 +5957,9 @@
    "code": "IO",
    "names": {
     "en": "British Indian Ocean Territory",
-    "es": "Territorio Británico del Océano Índico"
+    "es": "Territorio Británico del Océano Índico",
+    "gl": "Territorio Británico do Océano Índico",
+    "pt": "Território Britânico do Oceano Índico"
    },
    "regions": []
   },
@@ -5755,7 +5967,9 @@
    "code": "IQ",
    "names": {
     "en": "Iraq",
-    "es": "Irak"
+    "es": "Irak",
+    "gl": "Iraq",
+    "pt": "Iraque"
    },
    "regions": [
     {
@@ -5828,7 +6042,9 @@
    "code": "IR",
    "names": {
     "en": "Iran",
-    "es": "Irán"
+    "es": "Irán",
+    "gl": "Irán",
+    "pt": "Irão"
    },
    "regions": [
     {
@@ -5961,7 +6177,9 @@
    "code": "IS",
    "names": {
     "en": "Iceland",
-    "es": "Islandia"
+    "es": "Islandia",
+    "gl": "Islandia",
+    "pt": "Islândia"
    },
    "regions": [
     {
@@ -6002,7 +6220,9 @@
    "code": "IT",
    "names": {
     "en": "Italy",
-    "es": "Italia"
+    "es": "Italia",
+    "gl": "Italia",
+    "pt": "Itália"
    },
    "regions": [
     {
@@ -6091,7 +6311,9 @@
    "code": "JE",
    "names": {
     "en": "Jersey",
-    "es": "Jersey"
+    "es": "Jersey",
+    "gl": "Jersey",
+    "pt": "Jersey"
    },
    "regions": []
   },
@@ -6099,7 +6321,9 @@
    "code": "JM",
    "names": {
     "en": "Jamaica",
-    "es": "Jamaica"
+    "es": "Jamaica",
+    "gl": "Xamaica",
+    "pt": "Jamaica"
    },
    "regions": [
     {
@@ -6164,7 +6388,9 @@
    "code": "JO",
    "names": {
     "en": "Jordan",
-    "es": "Jordania"
+    "es": "Jordania",
+    "gl": "Xordania",
+    "pt": "Jordânia"
    },
    "regions": [
     {
@@ -6221,7 +6447,9 @@
    "code": "JP",
    "names": {
     "en": "Japan",
-    "es": "Japón"
+    "es": "Japón",
+    "gl": "Xapón",
+    "pt": "Japão"
    },
    "regions": [
     {
@@ -6418,7 +6646,9 @@
    "code": "KE",
    "names": {
     "en": "Kenya",
-    "es": "Kenia"
+    "es": "Kenia",
+    "gl": "Quenia",
+    "pt": "Quénia"
    },
    "regions": [
     {
@@ -6615,7 +6845,9 @@
    "code": "KG",
    "names": {
     "en": "Kyrgyzstan",
-    "es": "Kirguistán"
+    "es": "Kirguistán",
+    "gl": "Quirgizistán",
+    "pt": "Quirguistão"
    },
    "regions": [
     {
@@ -6660,7 +6892,9 @@
    "code": "KH",
    "names": {
     "en": "Cambodia",
-    "es": "Camboya"
+    "es": "Camboya",
+    "gl": "Camboxa",
+    "pt": "Camboja"
    },
    "regions": [
     {
@@ -6769,7 +7003,9 @@
    "code": "KI",
    "names": {
     "en": "Kiribati",
-    "es": "Kiribati"
+    "es": "Kiribati",
+    "gl": "Quiribati",
+    "pt": "Kiribati"
    },
    "regions": [
     {
@@ -6790,7 +7026,9 @@
    "code": "KM",
    "names": {
     "en": "Comoros",
-    "es": "Comores, Islas"
+    "es": "Comores, Islas",
+    "gl": "Comores",
+    "pt": "Comores"
    },
    "regions": [
     {
@@ -6811,7 +7049,9 @@
    "code": "KN",
    "names": {
     "en": "Saint Kitts and Nevis",
-    "es": "San Cristóbal y Nieves"
+    "es": "San Cristóbal y Nieves",
+    "gl": "San Cristobo e Nevis",
+    "pt": "São Cristóvão e Nevis"
    },
    "regions": [
     {
@@ -6828,7 +7068,9 @@
    "code": "KP",
    "names": {
     "en": "North Korea",
-    "es": "Corea del Norte"
+    "es": "Corea del Norte",
+    "gl": "Corea do Norte",
+    "pt": "Coreia do Norte"
    },
    "regions": [
     {
@@ -6889,7 +7131,9 @@
    "code": "KR",
    "names": {
     "en": "South Korea",
-    "es": "Corea del Sur"
+    "es": "Corea del Sur",
+    "gl": "Corea do Sur",
+    "pt": "Coreia do Sul"
    },
    "regions": [
     {
@@ -6966,7 +7210,9 @@
    "code": "KW",
    "names": {
     "en": "Kuwait",
-    "es": "Kuwait"
+    "es": "Kuwait",
+    "gl": "Kuvait",
+    "pt": "Kuwait"
    },
    "regions": [
     {
@@ -6999,7 +7245,9 @@
    "code": "KY",
    "names": {
     "en": "Cayman Islands",
-    "es": "Islas Caimán"
+    "es": "Islas Caimán",
+    "gl": "Illas Caimán",
+    "pt": "Ilhas Caimão"
    },
    "regions": []
   },
@@ -7007,7 +7255,9 @@
    "code": "KZ",
    "names": {
     "en": "Kazakhstan",
-    "es": "Kazajistán"
+    "es": "Kazajistán",
+    "gl": "Kazakhstán",
+    "pt": "Cazaquistão"
    },
    "regions": [
     {
@@ -7096,7 +7346,9 @@
    "code": "LA",
    "names": {
     "en": "Laos",
-    "es": "Laos"
+    "es": "Laos",
+    "gl": "Laos",
+    "pt": "Laos"
    },
    "regions": [
     {
@@ -7177,7 +7429,9 @@
    "code": "LB",
    "names": {
     "en": "Lebanon",
-    "es": "Líbano"
+    "es": "Líbano",
+    "gl": "Líbano",
+    "pt": "Líbano"
    },
    "regions": [
     {
@@ -7218,7 +7472,9 @@
    "code": "LC",
    "names": {
     "en": "Saint Lucia",
-    "es": "Santa Lucía"
+    "es": "Santa Lucía",
+    "gl": "Santa Lucía",
+    "pt": "Santa Lúcia"
    },
    "regions": [
     {
@@ -7267,7 +7523,9 @@
    "code": "LI",
    "names": {
     "en": "Liechtenstein",
-    "es": "Liechtenstein"
+    "es": "Liechtenstein",
+    "gl": "Liechtenstein",
+    "pt": "Liechtenstein"
    },
    "regions": [
     {
@@ -7320,7 +7578,9 @@
    "code": "LK",
    "names": {
     "en": "Sri Lanka",
-    "es": "Sri Lanka"
+    "es": "Sri Lanka",
+    "gl": "Sri Lanka",
+    "pt": "Sri Lanka"
    },
    "regions": [
     {
@@ -7365,7 +7625,9 @@
    "code": "LR",
    "names": {
     "en": "Liberia",
-    "es": "Liberia"
+    "es": "Liberia",
+    "gl": "Liberia",
+    "pt": "Libéria"
    },
    "regions": [
     {
@@ -7434,7 +7696,9 @@
    "code": "LS",
    "names": {
     "en": "Lesotho",
-    "es": "Lesoto"
+    "es": "Lesoto",
+    "gl": "Lesoto",
+    "pt": "Lesoto"
    },
    "regions": [
     {
@@ -7483,7 +7747,9 @@
    "code": "LT",
    "names": {
     "en": "Lithuania",
-    "es": "Lituania"
+    "es": "Lituania",
+    "gl": "Lituania",
+    "pt": "Lituânia"
    },
    "regions": [
     {
@@ -7532,7 +7798,9 @@
    "code": "LU",
    "names": {
     "en": "Luxembourg",
-    "es": "Luxemburgo"
+    "es": "Luxemburgo",
+    "gl": "Luxemburgo",
+    "pt": "Luxemburgo"
    },
    "regions": [
     {
@@ -7589,7 +7857,9 @@
    "code": "LV",
    "names": {
     "en": "Latvia",
-    "es": "Letonia"
+    "es": "Letonia",
+    "gl": "Letonia",
+    "pt": "Letónia"
    },
    "regions": [
     {
@@ -7770,7 +8040,9 @@
    "code": "LY",
    "names": {
     "en": "Libya",
-    "es": "Libia"
+    "es": "Libia",
+    "gl": "Libia",
+    "pt": "Líbia"
    },
    "regions": [
     {
@@ -7867,7 +8139,9 @@
    "code": "MA",
    "names": {
     "en": "Morocco",
-    "es": "Marruecos"
+    "es": "Marruecos",
+    "gl": "Marrocos",
+    "pt": "Marrocos"
    },
    "regions": [
     {
@@ -7924,7 +8198,9 @@
    "code": "MC",
    "names": {
     "en": "Monaco",
-    "es": "Mónaco"
+    "es": "Mónaco",
+    "gl": "Mónaco",
+    "pt": "Mónaco"
    },
    "regions": [
     {
@@ -8001,7 +8277,9 @@
    "code": "MD",
    "names": {
     "en": "Moldova",
-    "es": "Moldavia"
+    "es": "Moldavia",
+    "gl": "Moldavia",
+    "pt": "Moldávia"
    },
    "regions": [
     {
@@ -8158,7 +8436,9 @@
    "code": "ME",
    "names": {
     "en": "Montenegro",
-    "es": "Montenegro"
+    "es": "Montenegro",
+    "gl": "Montenegro",
+    "pt": "Montenegro"
    },
    "regions": [
     {
@@ -8267,7 +8547,9 @@
    "code": "MF",
    "names": {
     "en": "Saint Martin (French part)",
-    "es": "San Martín (zona francesa)"
+    "es": "San Martín (zona francesa)",
+    "gl": "San Martiño (parte francesa)",
+    "pt": "São Martin (Território Francês)"
    },
    "regions": []
   },
@@ -8275,7 +8557,9 @@
    "code": "MG",
    "names": {
     "en": "Madagascar",
-    "es": "Madagascar"
+    "es": "Madagascar",
+    "gl": "Madagascar",
+    "pt": "Madagáscar"
    },
    "regions": [
     {
@@ -8308,7 +8592,9 @@
    "code": "MH",
    "names": {
     "en": "Marshall Islands",
-    "es": "Islas Marshall"
+    "es": "Islas Marshall",
+    "gl": "Illas Marshall",
+    "pt": "Ilhas Marshall"
    },
    "regions": [
     {
@@ -8325,7 +8611,9 @@
    "code": "MK",
    "names": {
     "en": "North Macedonia",
-    "es": "Macedonia del Norte"
+    "es": "Macedonia del Norte",
+    "gl": "Macedonia do Norte",
+    "pt": "Macedónia do Norte"
    },
    "regions": [
     {
@@ -8654,7 +8942,9 @@
    "code": "ML",
    "names": {
     "en": "Mali",
-    "es": "Malí"
+    "es": "Malí",
+    "gl": "Mali",
+    "pt": "Mali"
    },
    "regions": [
     {
@@ -8707,7 +8997,9 @@
    "code": "MM",
    "names": {
     "en": "Myanmar",
-    "es": "Birmania"
+    "es": "Birmania",
+    "gl": "Birmania",
+    "pt": "Birmânia"
    },
    "regions": [
     {
@@ -8776,7 +9068,9 @@
    "code": "MN",
    "names": {
     "en": "Mongolia",
-    "es": "Mongolia"
+    "es": "Mongolia",
+    "gl": "Mongolia",
+    "pt": "Mongólia"
    },
    "regions": [
     {
@@ -8873,7 +9167,9 @@
    "code": "MO",
    "names": {
     "en": "Macao",
-    "es": "Macao"
+    "es": "Macao",
+    "gl": "Macau",
+    "pt": "Macau"
    },
    "regions": []
   },
@@ -8881,7 +9177,9 @@
    "code": "MP",
    "names": {
     "en": "Northern Mariana Islands",
-    "es": "Islas Marianas del Norte"
+    "es": "Islas Marianas del Norte",
+    "gl": "Illas Marianas do Norte",
+    "pt": "Ilhas Marianas do Norte"
    },
    "regions": []
   },
@@ -8889,7 +9187,9 @@
    "code": "MQ",
    "names": {
     "en": "Martinique",
-    "es": "Martinica"
+    "es": "Martinica",
+    "gl": "Martinica",
+    "pt": "Martinica"
    },
    "regions": []
   },
@@ -8897,7 +9197,9 @@
    "code": "MR",
    "names": {
     "en": "Mauritania",
-    "es": "Mauritania"
+    "es": "Mauritania",
+    "gl": "Mauritania",
+    "pt": "Mauritânia"
    },
    "regions": [
     {
@@ -8966,7 +9268,9 @@
    "code": "MS",
    "names": {
     "en": "Montserrat",
-    "es": "Montserrat"
+    "es": "Montserrat",
+    "gl": "Montserrat",
+    "pt": "Monserrate"
    },
    "regions": []
   },
@@ -8974,7 +9278,9 @@
    "code": "MT",
    "names": {
     "en": "Malta",
-    "es": "Malta"
+    "es": "Malta",
+    "gl": "Malta",
+    "pt": "Malta"
    },
    "regions": [
     {
@@ -9255,7 +9561,9 @@
    "code": "MU",
    "names": {
     "en": "Mauritius",
-    "es": "Mauricio"
+    "es": "Mauricio",
+    "gl": "Mauricio",
+    "pt": "Maurícia"
    },
    "regions": [
     {
@@ -9312,7 +9620,9 @@
    "code": "MV",
    "names": {
     "en": "Maldives",
-    "es": "Islas Maldivas"
+    "es": "Islas Maldivas",
+    "gl": "Maldivas",
+    "pt": "Maldivas"
    },
    "regions": [
     {
@@ -9405,7 +9715,9 @@
    "code": "MW",
    "names": {
     "en": "Malawi",
-    "es": "Malaui"
+    "es": "Malaui",
+    "gl": "Malaui",
+    "pt": "Malawi"
    },
    "regions": [
     {
@@ -9426,7 +9738,9 @@
    "code": "MX",
    "names": {
     "en": "Mexico",
-    "es": "México"
+    "es": "México",
+    "gl": "México",
+    "pt": "México"
    },
    "regions": [
     {
@@ -9563,7 +9877,9 @@
    "code": "MY",
    "names": {
     "en": "Malaysia",
-    "es": "Malasia"
+    "es": "Malasia",
+    "gl": "Malasia",
+    "pt": "Malásia"
    },
    "regions": [
     {
@@ -9636,7 +9952,9 @@
    "code": "MZ",
    "names": {
     "en": "Mozambique",
-    "es": "Mozambique"
+    "es": "Mozambique",
+    "gl": "Mozambique",
+    "pt": "Moçambique"
    },
    "regions": [
     {
@@ -9689,7 +10007,9 @@
    "code": "NA",
    "names": {
     "en": "Namibia",
-    "es": "Namibia"
+    "es": "Namibia",
+    "gl": "Namibia",
+    "pt": "Namíbia"
    },
    "regions": [
     {
@@ -9754,7 +10074,9 @@
    "code": "NC",
    "names": {
     "en": "New Caledonia",
-    "es": "Nueva Caledonia"
+    "es": "Nueva Caledonia",
+    "gl": "Nova Caledonia",
+    "pt": "Nova Caledónia"
    },
    "regions": []
   },
@@ -9762,7 +10084,9 @@
    "code": "NE",
    "names": {
     "en": "Niger",
-    "es": "Niger"
+    "es": "Níger",
+    "gl": "Níxer",
+    "pt": "Níger"
    },
    "regions": [
     {
@@ -9803,7 +10127,9 @@
    "code": "NF",
    "names": {
     "en": "Norfolk Island",
-    "es": "Isla Norfolk"
+    "es": "Isla Norfolk",
+    "gl": "Illa Norfolk",
+    "pt": "Ilha Norfolk"
    },
    "regions": []
   },
@@ -9811,7 +10137,9 @@
    "code": "NG",
    "names": {
     "en": "Nigeria",
-    "es": "Nigeria"
+    "es": "Nigeria",
+    "gl": "Nixeria",
+    "pt": "Nigéria"
    },
    "regions": [
     {
@@ -9968,7 +10296,9 @@
    "code": "NI",
    "names": {
     "en": "Nicaragua",
-    "es": "Nicaragua"
+    "es": "Nicaragua",
+    "gl": "Nicaragua",
+    "pt": "Nicarágua"
    },
    "regions": [
     {
@@ -10045,7 +10375,9 @@
    "code": "NL",
    "names": {
     "en": "Netherlands",
-    "es": "Países Bajos"
+    "es": "Países Bajos",
+    "gl": "Países Baixos",
+    "pt": "Países Baixos"
    },
    "regions": [
     {
@@ -10126,7 +10458,9 @@
    "code": "NO",
    "names": {
     "en": "Norway",
-    "es": "Noruega"
+    "es": "Noruega",
+    "gl": "Noruega",
+    "pt": "Noruega"
    },
    "regions": [
     {
@@ -10187,7 +10521,9 @@
    "code": "NP",
    "names": {
     "en": "Nepal",
-    "es": "Nepal"
+    "es": "Nepal",
+    "gl": "Nepal",
+    "pt": "Nepal"
    },
    "regions": [
     {
@@ -10224,7 +10560,9 @@
    "code": "NR",
    "names": {
     "en": "Nauru",
-    "es": "Nauru"
+    "es": "Nauru",
+    "gl": "Nauru",
+    "pt": "Nauru"
    },
    "regions": [
     {
@@ -10289,7 +10627,9 @@
    "code": "NU",
    "names": {
     "en": "Niue",
-    "es": "Niue"
+    "es": "Niue",
+    "gl": "Niue",
+    "pt": "Niue"
    },
    "regions": []
   },
@@ -10297,7 +10637,9 @@
    "code": "NZ",
    "names": {
     "en": "New Zealand",
-    "es": "Nueva Zelanda"
+    "es": "Nueva Zelanda",
+    "gl": "Nova Celandia",
+    "pt": "Nova Zelândia"
    },
    "regions": [
     {
@@ -10374,7 +10716,9 @@
    "code": "OM",
    "names": {
     "en": "Oman",
-    "es": "Omán"
+    "es": "Omán",
+    "gl": "Omán",
+    "pt": "Omã"
    },
    "regions": [
     {
@@ -10427,7 +10771,9 @@
    "code": "PA",
    "names": {
     "en": "Panama",
-    "es": "Panamá"
+    "es": "Panamá",
+    "gl": "Panamá",
+    "pt": "Panamá"
    },
    "regions": [
     {
@@ -10492,7 +10838,9 @@
    "code": "PE",
    "names": {
     "en": "Peru",
-    "es": "Perú"
+    "es": "Perú",
+    "gl": "Perú",
+    "pt": "Peru"
    },
    "regions": [
     {
@@ -10605,7 +10953,9 @@
    "code": "PF",
    "names": {
     "en": "French Polynesia",
-    "es": "Polinesia Francesa"
+    "es": "Polinesia Francesa",
+    "gl": "Polinesia Francesa",
+    "pt": "Polinésia Francesa"
    },
    "regions": []
   },
@@ -10613,7 +10963,9 @@
    "code": "PG",
    "names": {
     "en": "Papua New Guinea",
-    "es": "Papúa Nueva Guinea"
+    "es": "Papúa Nueva Guinea",
+    "gl": "Papúa Nova Guinea",
+    "pt": "Papua Nova Guiné"
    },
    "regions": [
     {
@@ -10710,7 +11062,9 @@
    "code": "PH",
    "names": {
     "en": "Philippines",
-    "es": "Filipinas"
+    "es": "Filipinas",
+    "gl": "Filipinas",
+    "pt": "Filipinas"
    },
    "regions": [
     {
@@ -10787,7 +11141,9 @@
    "code": "PK",
    "names": {
     "en": "Pakistan",
-    "es": "Pakistán"
+    "es": "Pakistán",
+    "gl": "Paquistán",
+    "pt": "Paquistão"
    },
    "regions": [
     {
@@ -10824,7 +11180,9 @@
    "code": "PL",
    "names": {
     "en": "Poland",
-    "es": "Polonia"
+    "es": "Polonia",
+    "gl": "Polonia",
+    "pt": "Polónia"
    },
    "regions": [
     {
@@ -10897,7 +11255,9 @@
    "code": "PM",
    "names": {
     "en": "Saint Pierre and Miquelon",
-    "es": "San Pedro y Miquelon"
+    "es": "San Pedro y Miquelon",
+    "gl": "San Pedro e Miquelon",
+    "pt": "Saint Pierre e Miquelon"
    },
    "regions": []
   },
@@ -10905,7 +11265,9 @@
    "code": "PN",
    "names": {
     "en": "Pitcairn",
-    "es": "Pitcairn"
+    "es": "Pitcairn",
+    "gl": "Pitcairn",
+    "pt": "Pitcairn"
    },
    "regions": []
   },
@@ -10913,7 +11275,9 @@
    "code": "PR",
    "names": {
     "en": "Puerto Rico",
-    "es": "Puerto Rico"
+    "es": "Puerto Rico",
+    "gl": "Porto Rico",
+    "pt": "Porto Rico"
    },
    "regions": []
   },
@@ -10921,7 +11285,9 @@
    "code": "PS",
    "names": {
     "en": "Palestine, State of",
-    "es": "Palestina, Estado de"
+    "es": "Palestina, Estado de",
+    "gl": "Palestina, Estado de",
+    "pt": "Palestina, Estado da"
    },
    "regions": [
     {
@@ -10994,7 +11360,9 @@
    "code": "PT",
    "names": {
     "en": "Portugal",
-    "es": "Portugal"
+    "es": "Portugal",
+    "gl": "Portugal",
+    "pt": "Portugal"
    },
    "regions": [
     {
@@ -11083,7 +11451,9 @@
    "code": "PW",
    "names": {
     "en": "Palau",
-    "es": "Palaos"
+    "es": "Palaos",
+    "gl": "Palau",
+    "pt": "Palau"
    },
    "regions": [
     {
@@ -11156,7 +11526,9 @@
    "code": "PY",
    "names": {
     "en": "Paraguay",
-    "es": "Paraguay"
+    "es": "Paraguay",
+    "gl": "Paraguai",
+    "pt": "Paraguai"
    },
    "regions": [
     {
@@ -11237,7 +11609,9 @@
    "code": "QA",
    "names": {
     "en": "Qatar",
-    "es": "Catar"
+    "es": "Catar",
+    "gl": "Qatar",
+    "pt": "Catar"
    },
    "regions": [
     {
@@ -11278,7 +11652,9 @@
    "code": "RE",
    "names": {
     "en": "Réunion",
-    "es": "Reunión"
+    "es": "Reunión",
+    "gl": "Reunión",
+    "pt": "Ilha Reunião"
    },
    "regions": []
   },
@@ -11286,7 +11662,9 @@
    "code": "RO",
    "names": {
     "en": "Romania",
-    "es": "Rumanía"
+    "es": "Rumanía",
+    "gl": "Romanía",
+    "pt": "Roménia"
    },
    "regions": [
     {
@@ -11463,7 +11841,9 @@
    "code": "RS",
    "names": {
     "en": "Serbia",
-    "es": "Serbia"
+    "es": "Serbia",
+    "gl": "Serbia",
+    "pt": "Sérvia"
    },
    "regions": [
     {
@@ -11552,7 +11932,9 @@
    "code": "RU",
    "names": {
     "en": "Russian Federation",
-    "es": "Federación Rusa"
+    "es": "Federación Rusa",
+    "gl": "Federación Rusa",
+    "pt": "Federação Russa"
    },
    "regions": [
     {
@@ -11893,7 +12275,9 @@
    "code": "RW",
    "names": {
     "en": "Rwanda",
-    "es": "Ruanda"
+    "es": "Ruanda",
+    "gl": "Ruanda",
+    "pt": "Ruanda"
    },
    "regions": [
     {
@@ -11922,7 +12306,9 @@
    "code": "SA",
    "names": {
     "en": "Saudi Arabia",
-    "es": "Arabia Saudí"
+    "es": "Arabia Saudí",
+    "gl": "Arabia Saudí",
+    "pt": "Arábia Saudita"
    },
    "regions": [
     {
@@ -11983,7 +12369,9 @@
    "code": "SB",
    "names": {
     "en": "Solomon Islands",
-    "es": "Islas Salomón"
+    "es": "Islas Salomón",
+    "gl": "Illas Salomón",
+    "pt": "Ilhas Salomão"
    },
    "regions": [
     {
@@ -12032,7 +12420,9 @@
    "code": "SC",
    "names": {
     "en": "Seychelles",
-    "es": "Seychelles"
+    "es": "Seychelles",
+    "gl": "Seichelles",
+    "pt": "Seychelles"
    },
    "regions": [
     {
@@ -12149,7 +12539,9 @@
    "code": "SD",
    "names": {
     "en": "Sudan",
-    "es": "Sudán"
+    "es": "Sudán",
+    "gl": "Sudán",
+    "pt": "Sudão"
    },
    "regions": [
     {
@@ -12230,7 +12622,9 @@
    "code": "SE",
    "names": {
     "en": "Sweden",
-    "es": "Suecia"
+    "es": "Suecia",
+    "gl": "Suecia",
+    "pt": "Suécia"
    },
    "regions": [
     {
@@ -12323,7 +12717,9 @@
    "code": "SG",
    "names": {
     "en": "Singapore",
-    "es": "Singapur"
+    "es": "Singapur",
+    "gl": "Singapur",
+    "pt": "Singapura"
    },
    "regions": [
     {
@@ -12352,7 +12748,9 @@
    "code": "SH",
    "names": {
     "en": "Saint Helena, Ascension and Tristan da Cunha",
-    "es": "Santa Elena, Ascensión y Tristán de Acuña"
+    "es": "Santa Elena, Ascensión y Tristán de Acuña",
+    "gl": "Santa Helena, Ascensión e Tristán da Cuña",
+    "pt": "Santa Helena, Ascensão e Tristão da Cunha"
    },
    "regions": [
     {
@@ -12373,7 +12771,9 @@
    "code": "SI",
    "names": {
     "en": "Slovenia",
-    "es": "Eslovenia"
+    "es": "Eslovenia",
+    "gl": "Eslovenia",
+    "pt": "Eslovénia"
    },
    "regions": [
     {
@@ -13230,7 +13630,9 @@
    "code": "SJ",
    "names": {
     "en": "Svalbard and Jan Mayen",
-    "es": "Svalbard y Jan Mayen"
+    "es": "Svalbard y Jan Mayen",
+    "gl": "Svalbard e Jan Mayen",
+    "pt": "Svalbard e Jan Mayen"
    },
    "regions": []
   },
@@ -13238,7 +13640,9 @@
    "code": "SK",
    "names": {
     "en": "Slovakia",
-    "es": "Eslovaquia"
+    "es": "Eslovaquia",
+    "gl": "Eslovaquia",
+    "pt": "Eslováquia"
    },
    "regions": [
     {
@@ -13279,7 +13683,9 @@
    "code": "SL",
    "names": {
     "en": "Sierra Leone",
-    "es": "Sierra Leona"
+    "es": "Sierra Leona",
+    "gl": "Serra Leoa",
+    "pt": "Serra Leoa"
    },
    "regions": [
     {
@@ -13308,7 +13714,9 @@
    "code": "SM",
    "names": {
     "en": "San Marino",
-    "es": "San Marino"
+    "es": "San Marino",
+    "gl": "San Marino",
+    "pt": "San Marino"
    },
    "regions": [
     {
@@ -13353,7 +13761,9 @@
    "code": "SN",
    "names": {
     "en": "Senegal",
-    "es": "Senegal"
+    "es": "Senegal",
+    "gl": "Senegal",
+    "pt": "Senegal"
    },
    "regions": [
     {
@@ -13418,7 +13828,9 @@
    "code": "SO",
    "names": {
     "en": "Somalia",
-    "es": "Somalia"
+    "es": "Somalia",
+    "gl": "Somalia",
+    "pt": "Somália"
    },
    "regions": [
     {
@@ -13499,7 +13911,9 @@
    "code": "SR",
    "names": {
     "en": "Suriname",
-    "es": "Surinám"
+    "es": "Surinam",
+    "gl": "Surinam",
+    "pt": "Suriname"
    },
    "regions": [
     {
@@ -13548,7 +13962,9 @@
    "code": "SS",
    "names": {
     "en": "South Sudan",
-    "es": "Sudán del Sur"
+    "es": "Sudán del Sur",
+    "gl": "Sudán do Sur",
+    "pt": "Sudão do Sul"
    },
    "regions": [
     {
@@ -13597,7 +14013,9 @@
    "code": "ST",
    "names": {
     "en": "Sao Tome and Principe",
-    "es": "Santo Tomé y Príncipe"
+    "es": "Santo Tomé y Príncipe",
+    "gl": "San Tomé e Príncipe",
+    "pt": "São Tomé e Príncipe"
    },
    "regions": [
     {
@@ -13634,7 +14052,9 @@
    "code": "SV",
    "names": {
     "en": "El Salvador",
-    "es": "El Salvador"
+    "es": "El Salvador",
+    "gl": "O Salvador",
+    "pt": "El Salvador"
    },
    "regions": [
     {
@@ -13699,7 +14119,9 @@
    "code": "SX",
    "names": {
     "en": "Sint Maarten (Dutch part)",
-    "es": "Isla de San Martín (zona holandesa)"
+    "es": "Isla de San Martín (zona holandesa)",
+    "gl": "San Martiño (parte holandesa)",
+    "pt": "São Martinho (Países Baixos)"
    },
    "regions": []
   },
@@ -13707,7 +14129,9 @@
    "code": "SY",
    "names": {
     "en": "Syria",
-    "es": "Siria"
+    "es": "Siria",
+    "gl": "Siria",
+    "pt": "Síria"
    },
    "regions": [
     {
@@ -13772,7 +14196,9 @@
    "code": "SZ",
    "names": {
     "en": "Eswatini",
-    "es": "Esuatini"
+    "es": "Esuatini",
+    "gl": "Eswatini",
+    "pt": "Essuatíni"
    },
    "regions": [
     {
@@ -13797,7 +14223,9 @@
    "code": "TC",
    "names": {
     "en": "Turks and Caicos Islands",
-    "es": "Islas Turcas y Caicos"
+    "es": "Islas Turcas y Caicos",
+    "gl": "Illas Turcos e Caicos",
+    "pt": "Ilhas Turcas e Caicos"
    },
    "regions": []
   },
@@ -13805,7 +14233,9 @@
    "code": "TD",
    "names": {
     "en": "Chad",
-    "es": "Chad"
+    "es": "Chad",
+    "gl": "Chad",
+    "pt": "Chade"
    },
    "regions": [
     {
@@ -13906,7 +14336,9 @@
    "code": "TF",
    "names": {
     "en": "French Southern Territories",
-    "es": "Territorios Franceses del Sur"
+    "es": "Territorios Franceses del Sur",
+    "gl": "Territorios Franceses do Sul",
+    "pt": "Territórios Franceses do Sul"
    },
    "regions": []
   },
@@ -13914,7 +14346,9 @@
    "code": "TG",
    "names": {
     "en": "Togo",
-    "es": "Togo"
+    "es": "Togo",
+    "gl": "Togo",
+    "pt": "Togo"
    },
    "regions": [
     {
@@ -13943,7 +14377,9 @@
    "code": "TH",
    "names": {
     "en": "Thailand",
-    "es": "Tailandia"
+    "es": "Tailandia",
+    "gl": "Tailandia",
+    "pt": "Tailândia"
    },
    "regions": [
     {
@@ -14264,7 +14700,9 @@
    "code": "TJ",
    "names": {
     "en": "Tajikistan",
-    "es": "Tayikistán"
+    "es": "Tayikistán",
+    "gl": "Taxiquistán",
+    "pt": "Tajiquistão"
    },
    "regions": [
     {
@@ -14293,7 +14731,9 @@
    "code": "TK",
    "names": {
     "en": "Tokelau",
-    "es": "Tokelau"
+    "es": "Tokelau",
+    "gl": "Toquelau",
+    "pt": "Tokelau"
    },
    "regions": []
   },
@@ -14301,7 +14741,9 @@
    "code": "TL",
    "names": {
     "en": "Timor-Leste",
-    "es": "Timor Oriental"
+    "es": "Timor Oriental",
+    "gl": "Timor Leste",
+    "pt": "Timor-Leste"
    },
    "regions": [
     {
@@ -14362,7 +14804,9 @@
    "code": "TM",
    "names": {
     "en": "Turkmenistan",
-    "es": "Turkmenistán"
+    "es": "Turkmenistán",
+    "gl": "Turkmenistán",
+    "pt": "Turquemenistão"
    },
    "regions": [
     {
@@ -14395,7 +14839,9 @@
    "code": "TN",
    "names": {
     "en": "Tunisia",
-    "es": "Tunez"
+    "es": "Túnez",
+    "gl": "Tunicia",
+    "pt": "Tunísia"
    },
    "regions": [
     {
@@ -14500,7 +14946,9 @@
    "code": "TO",
    "names": {
     "en": "Tonga",
-    "es": "Tonga"
+    "es": "Tonga",
+    "gl": "Tonga",
+    "pt": "Tonga"
    },
    "regions": [
     {
@@ -14529,7 +14977,9 @@
    "code": "TR",
    "names": {
     "en": "Türkiye",
-    "es": "Turquía"
+    "es": "Turquía",
+    "gl": "Turquía",
+    "pt": "Turquia"
    },
    "regions": [
     {
@@ -14862,7 +15312,9 @@
    "code": "TT",
    "names": {
     "en": "Trinidad and Tobago",
-    "es": "Trinidad y Tobago"
+    "es": "Trinidad y Tobago",
+    "gl": "Trindade e Tobago",
+    "pt": "Trindade e Tobago"
    },
    "regions": [
     {
@@ -14931,7 +15383,9 @@
    "code": "TV",
    "names": {
     "en": "Tuvalu",
-    "es": "Tuvalu"
+    "es": "Tuvalu",
+    "gl": "Tuvalu",
+    "pt": "Tuvalu"
    },
    "regions": [
     {
@@ -14972,7 +15426,9 @@
    "code": "TW",
    "names": {
     "en": "Taiwan",
-    "es": "Taiwán"
+    "es": "Taiwán",
+    "gl": "Taiwán",
+    "pt": "Taiwan"
    },
    "regions": [
     {
@@ -15069,7 +15525,9 @@
    "code": "TZ",
    "names": {
     "en": "Tanzania",
-    "es": "Tanzania"
+    "es": "Tanzania",
+    "gl": "Tanzania",
+    "pt": "Tanzânia"
    },
    "regions": [
     {
@@ -15202,7 +15660,9 @@
    "code": "UA",
    "names": {
     "en": "Ukraine",
-    "es": "Ucrania"
+    "es": "Ucrania",
+    "gl": "Ucraína",
+    "pt": "Ucrânia"
    },
    "regions": [
     {
@@ -15319,7 +15779,9 @@
    "code": "UG",
    "names": {
     "en": "Uganda",
-    "es": "Uganda"
+    "es": "Uganda",
+    "gl": "Uganda",
+    "pt": "Uganda"
    },
    "regions": [
     {
@@ -15344,7 +15806,9 @@
    "code": "UM",
    "names": {
     "en": "United States Minor Outlying Islands",
-    "es": "Islas Ultramarinas Menores de Estados Unidos"
+    "es": "Islas Ultramarinas Menores de Estados Unidos",
+    "gl": "Illas Exteriores Menores dos Estados Unidos de América",
+    "pt": "Ilhas Menores Distantes dos Estados Unidos"
    },
    "regions": [
     {
@@ -15389,7 +15853,9 @@
    "code": "US",
    "names": {
     "en": "United States",
-    "es": "Estados Unidos"
+    "es": "Estados Unidos",
+    "gl": "Estados Unidos de América",
+    "pt": "Estados Unidos"
    },
    "regions": [
     {
@@ -15626,7 +16092,9 @@
    "code": "UY",
    "names": {
     "en": "Uruguay",
-    "es": "Uruguay"
+    "es": "Uruguay",
+    "gl": "Uruguai",
+    "pt": "Uruguai"
    },
    "regions": [
     {
@@ -15711,7 +16179,9 @@
    "code": "UZ",
    "names": {
     "en": "Uzbekistan",
-    "es": "Uzbekistán"
+    "es": "Uzbekistán",
+    "gl": "Uzbequistán",
+    "pt": "Uzbequistão"
    },
    "regions": [
     {
@@ -15776,7 +16246,9 @@
    "code": "VA",
    "names": {
     "en": "Holy See (Vatican City State)",
-    "es": "Santa Sede (Ciudad Estado del Vaticano)"
+    "es": "Santa Sede (Ciudad Estado del Vaticano)",
+    "gl": "Santa Sé (Cidade Estado do Vaticano)",
+    "pt": "Santa Sé (Estado da Cidade do Vaticano)"
    },
    "regions": []
   },
@@ -15784,7 +16256,9 @@
    "code": "VC",
    "names": {
     "en": "Saint Vincent and the Grenadines",
-    "es": "San Vicente y las Granadinas"
+    "es": "San Vicente y las Granadinas",
+    "gl": "San Vicente e as Granadinas",
+    "pt": "São Vicente e Granadinas"
    },
    "regions": [
     {
@@ -15817,7 +16291,9 @@
    "code": "VE",
    "names": {
     "en": "Venezuela",
-    "es": "Venezuela"
+    "es": "Venezuela",
+    "gl": "Venezuela",
+    "pt": "Venezuela"
    },
    "regions": [
     {
@@ -15926,7 +16402,9 @@
    "code": "VG",
    "names": {
     "en": "Virgin Islands, British",
-    "es": "Islas Vírgenes, Británicas"
+    "es": "Islas Vírgenes, Británicas",
+    "gl": "Illas Virxes Británicas",
+    "pt": "Ilhas Virgens, Britânicas"
    },
    "regions": []
   },
@@ -15934,7 +16412,9 @@
    "code": "VI",
    "names": {
     "en": "Virgin Islands, U.S.",
-    "es": "Islas Vírgenes, de EEUU."
+    "es": "Islas Vírgenes, de EEUU.",
+    "gl": "Illas Virxes, EE.UU.",
+    "pt": "Ilhas Virgens, Estados Unidos"
    },
    "regions": []
   },
@@ -15942,7 +16422,9 @@
    "code": "VN",
    "names": {
     "en": "Vietnam",
-    "es": "Vietnam"
+    "es": "Vietnam",
+    "gl": "Vietnam",
+    "pt": "Vietname"
    },
    "regions": [
     {
@@ -16203,7 +16685,9 @@
    "code": "VU",
    "names": {
     "en": "Vanuatu",
-    "es": "Vanuatu"
+    "es": "Vanuatu",
+    "gl": "Vanuatu",
+    "pt": "Vanuatu"
    },
    "regions": [
     {
@@ -16236,7 +16720,9 @@
    "code": "WF",
    "names": {
     "en": "Wallis and Futuna",
-    "es": "Wallis y Futuna"
+    "es": "Wallis y Futuna",
+    "gl": "Wallis e Futuna",
+    "pt": "Wallis e Futuna"
    },
    "regions": [
     {
@@ -16257,7 +16743,9 @@
    "code": "WS",
    "names": {
     "en": "Samoa",
-    "es": "Samoa"
+    "es": "Samoa",
+    "gl": "Samoa",
+    "pt": "Samoa"
    },
    "regions": [
     {
@@ -16310,7 +16798,9 @@
    "code": "YE",
    "names": {
     "en": "Yemen",
-    "es": "Yemen"
+    "es": "Yemen",
+    "gl": "Iemen",
+    "pt": "Iémen"
    },
    "regions": [
     {
@@ -16407,7 +16897,9 @@
    "code": "YT",
    "names": {
     "en": "Mayotte",
-    "es": "Mayotte"
+    "es": "Mayotte",
+    "gl": "Maiote",
+    "pt": "Mayotte"
    },
    "regions": []
   },
@@ -16415,7 +16907,9 @@
    "code": "ZA",
    "names": {
     "en": "South Africa",
-    "es": "Sudáfrica"
+    "es": "Sudáfrica",
+    "gl": "África do Sur",
+    "pt": "África do Sul"
    },
    "regions": [
     {
@@ -16460,7 +16954,9 @@
    "code": "ZM",
    "names": {
     "en": "Zambia",
-    "es": "Zambia"
+    "es": "Zambia",
+    "gl": "Zambia",
+    "pt": "Zâmbia"
    },
    "regions": [
     {
@@ -16509,7 +17005,9 @@
    "code": "ZW",
    "names": {
     "en": "Zimbabwe",
-    "es": "Zimbabue"
+    "es": "Zimbabue",
+    "gl": "Zimbabue",
+    "pt": "Zimbábue"
    },
    "regions": [
     {

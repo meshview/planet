@@ -271,7 +271,12 @@ async fn instances_in_both_shapes() {
     assert_eq!(instance["region"], "ES-GA");
     assert_eq!(
         instance["area"],
-        json!({"en": "Galicia, Spain", "es": "Galicia, España"})
+        json!({
+            "en": "Galicia, Spain",
+            "es": "Galicia, España",
+            "gl": "Galicia, España",
+            "pt": "Galicia, Espanha",
+        })
     );
     assert_eq!(instance["version"], "1.0.0");
     assert_eq!(instance["git_revision_short"], "21714da");

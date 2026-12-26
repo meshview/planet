@@ -69,13 +69,16 @@ The pages are written in English. A string to translate is `{{ "…" | tr }}` in
 template and `MeshI18n.t("…")` (or `MeshI18n.h`, escaped for HTML) in a script;
 its translation goes in `assets/lang/<code>.json`, keyed by the English. A new
 language is a new catalog there and its code in `LANGUAGES` in
-`src/web/pages.rs`, plus a catalog for the reference in `assets/api-lang/`.
+`src/web/pages.rs`, plus a catalog for the reference in `assets/api-lang/`, an
+`<option>` in `templates/base.html`, and the countries' names: `Language` in
+`src/areas.rs` and `LANGUAGES` in `scripts/update-areas.py`.
 
 ## Areas
 
 `assets/areas.json` is built from Debian's
 [iso-codes](https://salsa.debian.org/iso-codes-team/iso-codes): the countries of
-ISO 3166-1, with their Spanish names, and the top level subdivisions of ISO
+ISO 3166-1, with their Spanish, Galician and Portuguese
+names, and the top level subdivisions of ISO
 3166-2, with their own, local names. To update it, with a checkout or a release
 of iso-codes unpacked:
 

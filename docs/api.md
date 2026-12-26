@@ -9,8 +9,8 @@ answers, so it cannot disagree with it.
 | `/api/docs` | The reference, as a page to read and try calls from. |
 | `/api/openapi.json` | The OpenAPI document behind it, for clients and code generators. |
 
-Both are in the visitor's language, as the pages are: English or Spanish,
-chosen with `?lang=en` or `?lang=es`, else from the language chosen on the site
+Both are in the visitor's language, as the pages are: English, Spanish, Galician
+or Portuguese, chosen with `?lang=en`, `es`, `gl` or `pt`, else from the language chosen on the site
 (a cookie), else from the browser's.
 
 This page is about what is not in the reference: the original addresses,
