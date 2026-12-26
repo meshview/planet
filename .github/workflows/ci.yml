@@ -27,6 +27,9 @@ on:
       - '!.gitignore'
       - '!.githooks/**'
       - '!scripts/**'
+  # By hand, from the Actions tab or `gh workflow run ci.yml`: for when the
+  # filter above leaves out a push that should be checked.
+  workflow_dispatch:
   pull_request:
     paths:
       - '**'
@@ -138,7 +141,8 @@ jobs:
 
   image:
     name: Container image
-    needs: binary
+    # The tests too: nothing is published that has not passed them.
+    needs: [check, binary]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -277,8 +281,8 @@ jobs:
 
           (cd dist && sha256sum ./*.tar.gz > sha256sums.txt)
 
-      # The notes are the tag's own message, so what a release says is written
-      # where the release is cut. A tag with no message stops this on purpose.
+      # The page starts with the message of the tagged commit; the notes are
+      # written there afterwards.
       - name: Publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

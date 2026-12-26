@@ -85,12 +85,12 @@ and its checksum; see its README. Most are Meshview's, at the same versions.
 
 1. Formatting, clippy and the tests.
 2. Static binaries for x86_64 and aarch64 (musl), checked to be static.
-3. The container image, built from those binaries, started and asked a few
-   things, stopped and checked to leave only its database; then published to
-   GHCR for pushes, for both architectures.
+3. Once both have passed, the container image, built from those binaries,
+   started and asked a few things, stopped and checked to leave only its
+   database; then published to GHCR for pushes, for both architectures.
 
 A release is a tag, the version as Cargo writes it (`1.0.0`, no `v`), on a
-commit whose `Cargo.toml` says that version; the tag's message becomes the
-release notes. The run then also tags the image with the version and `latest`,
-and publishes the binaries, as tarballs with their checksums, on a release
-page.
+commit whose `Cargo.toml` says that version. The run then also tags the image
+with the version and `latest`, and publishes the binaries, as tarballs with
+their checksums, on a release page, which starts with the message of the commit
+tagged; the release notes are written there afterwards.
