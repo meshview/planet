@@ -179,13 +179,17 @@ impl Resolve for PublicOnly {
 pub fn tls() -> Result<rustls::ClientConfig> {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    Ok(rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .context("setting up TLS")?
-    .with_root_certificates(roots)
-    .with_no_client_auth())
+    // ring, which rustls 0.23.48 deprecates for having no post-quantum key
+    // exchange; no instance asks for one yet, and aws-lc wants cmake.
+    #[allow(deprecated)]
+    let provider = rustls::crypto::ring::default_provider();
+    Ok(
+        rustls::ClientConfig::builder_with_provider(Arc::new(provider))
+            .with_safe_default_protocol_versions()
+            .context("setting up TLS")?
+            .with_root_certificates(roots)
+            .with_no_client_auth(),
+    )
 }
 
 /// The client the instances are read with.

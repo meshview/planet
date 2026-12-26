@@ -584,7 +584,11 @@ pub fn utc_date_days_before(unix_seconds: i64, days: i64) -> String {
 /// The UTC date of a moment in unix seconds, as YYYY-MM-DD.
 pub fn utc_date(unix_seconds: i64) -> String {
     jiff::Timestamp::from_second(unix_seconds)
-        .map(|ts| ts.to_zoned(jiff::tz::TimeZone::UTC).date().to_string())
+        .map(|ts| {
+            ts.to_zoned_datetime(jiff::tz::TimeZone::UTC)
+                .date()
+                .to_string()
+        })
         .unwrap_or_else(|_| "1970-01-01".to_string())
 }
 
