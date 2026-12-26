@@ -116,7 +116,7 @@ pub fn is_public(ip: IpAddr) -> bool {
         IpAddr::V4(ip) => is_public_v4(ip),
         IpAddr::V6(ip) => match ip.to_ipv4_mapped() {
             Some(v4) => is_public_v4(v4),
-            None => is_public_v6(ip),
+            None => embedded_v4(ip).map_or_else(|| is_public_v6(ip), is_public_v4),
         },
     }
 }
@@ -141,6 +141,17 @@ fn is_public_v4(ip: Ipv4Addr) -> bool {
         || a >= 240)
 }
 
+/// The IPv4 address inside an IPv6 one that leads to it: 64:ff9b::/96 through a
+/// NAT64, and 2002::/16 through a 6to4 relay. It is as public as that one.
+fn embedded_v4(ip: Ipv6Addr) -> Option<Ipv4Addr> {
+    let v4 = |high: u16, low: u16| Ipv4Addr::from((u32::from(high) << 16) | u32::from(low));
+    match ip.segments() {
+        [0x0064, 0xff9b, 0, 0, 0, 0, high, low] => Some(v4(high, low)),
+        [0x2002, high, low, ..] => Some(v4(high, low)),
+        _ => None,
+    }
+}
+
 fn is_public_v6(ip: Ipv6Addr) -> bool {
     let first = ip.segments()[0];
     !(ip.is_unspecified()
@@ -148,6 +159,10 @@ fn is_public_v6(ip: Ipv6Addr) -> bool {
         || ip.is_multicast()
         // fc00::/7, unique local.
         || (first & 0xfe00) == 0xfc00
+        // ::/96, IPv4-compatible, long out of use.
+        || ip.segments()[..6] == [0; 6]
+        // fec0::/10, site-local, out of use too.
+        || (first & 0xffc0) == 0xfec0
         // fe80::/10, link-local.
         || (first & 0xffc0) == 0xfe80
         // 2001:db8::/32, documentation.
@@ -412,11 +427,18 @@ mod tests {
             "http://[fd00::1]",
             "http://[fe80::1]",
             "http://[::ffff:127.0.0.1]",
+            "http://[::127.0.0.1]",
+            "http://[fec0::1]",
+            // 10.1.2.3 through a NAT64, and through 6to4.
+            "http://[64:ff9b::a01:203]",
+            "http://[2002:a01:203::1]",
         ] {
             assert_eq!(normalise_url(url, false), Err(UrlError::Private), "{url}");
             assert!(normalise_url(url, true).is_ok(), "{url}");
         }
         assert!(normalise_url("http://8.8.8.8", false).is_ok());
         assert!(normalise_url("http://[2a00:1450::1]", false).is_ok());
+        // 8.8.8.8 through a NAT64, as where there is no IPv4.
+        assert!(normalise_url("http://[64:ff9b::808:808]", false).is_ok());
     }
 }
