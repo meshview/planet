@@ -6,10 +6,10 @@
 //! What the web shows only changes when the collector, a submission or the
 //! cleanup writes, which is a few times an hour at most, while the map's
 //! answer is megabytes of JSON. So each answer is built once per change of
-//! the database's [fingerprint](crate::db::fingerprint), kept both as it is
-//! and gzipped, and served from memory until the next change. Its ETag is
-//! the fingerprint, so a browser that already has it gets a 304 and nothing
-//! else.
+//! the database's [fingerprint](crate::db::fingerprint), kept gzipped, and
+//! served from memory until the next change; the few clients that do not take
+//! gzip get it unpacked. Its ETag is the fingerprint, so a browser that already
+//! has it gets a 304 and nothing else.
 
 use super::error::ApiError;
 use crate::db;
@@ -20,15 +20,17 @@ use axum::http::{HeaderMap, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use bytes::Bytes;
 use flate2::Compression;
+use flate2::read::GzDecoder;
 use flate2::write::GzEncoder;
 use sqlx::SqlitePool;
 use std::collections::HashMap;
 use std::collections::hash_map::DefaultHasher;
 use std::future::Future;
 use std::hash::{Hash, Hasher};
-use std::io::Write;
+use std::io::{Read, Write};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
+use tokio::sync::Semaphore;
 
 /// How long an answer is served after the data changed before it is built
 /// again. A collection round writes once per instance, so the data changes
@@ -37,17 +39,25 @@ use std::time::{Duration, Instant};
 /// apart.
 pub const MIN_AGE: Duration = Duration::from_secs(10);
 
-/// More different answers than this, and the oldest are all dropped: there
-/// are a handful of pages, and a client asking for endless variations should
-/// not grow the memory with them.
-const MAX_ENTRIES: usize = 256;
+/// How much all the answers kept may take, compressed: past it, those not
+/// asked for the longest are dropped. The pages ask for a handful, and a
+/// client asking for endless variations, each of megabytes, must not grow the
+/// memory with them.
+const MAX_BYTES: usize = 32 * 1024 * 1024;
+
+/// What an answer counts besides its body: its key, its tag and the map's own
+/// room, so that small ones are not without end either.
+const ENTRY_OVERHEAD: usize = 1024;
+
+/// How many answers are built at once: the others wait, so that many asked
+/// for together do not take many times the memory one does.
+const BUILDING: usize = 2;
 
 /// An answer, ready to send.
 #[derive(Debug)]
 pub struct Entry {
     built_at: Instant,
     etag: HeaderValue,
-    json: Bytes,
     gzip: Bytes,
 }
 
@@ -60,7 +70,6 @@ impl Entry {
         Self {
             built_at: Instant::now(),
             etag: HeaderValue::from_str(&format!("\"{tag}\"")).expect("a hex tag"),
-            json: Bytes::from(json),
             gzip: Bytes::from(gzip),
         }
     }
@@ -90,8 +99,16 @@ impl Entry {
             headers.insert(CONTENT_ENCODING, HeaderValue::from_static("gzip"));
             (headers, self.gzip.clone()).into_response()
         } else {
-            (headers, self.json.clone()).into_response()
+            let mut json = Vec::new();
+            GzDecoder::new(&self.gzip[..])
+                .read_to_end(&mut json)
+                .expect("what was compressed here");
+            (headers, json).into_response()
         }
+    }
+
+    fn size(&self) -> usize {
+        self.gzip.len() + ENTRY_OVERHEAD
     }
 }
 
@@ -112,11 +129,42 @@ fn accepts_gzip(request: &HeaderMap) -> bool {
         })
 }
 
+/// An answer kept: the fingerprint it was built for, and when it was last
+/// asked for.
+#[derive(Debug)]
+struct Kept {
+    built_for: String,
+    used_at: Instant,
+    entry: Arc<Entry>,
+}
+
 /// The answers, by what was asked.
 #[derive(Debug)]
 pub struct ResponseCache {
     min_age: Duration,
-    entries: Mutex<HashMap<String, (String, Arc<Entry>)>>,
+    entries: Mutex<HashMap<String, Kept>>,
+    building: Semaphore,
+}
+
+/// Drops the answers not asked for the longest until the rest, with one of
+/// `room` more, fit in `max` bytes.
+fn make_room(entries: &mut HashMap<String, Kept>, room: usize, max: usize) {
+    let mut total: usize = entries
+        .iter()
+        .map(|(key, kept)| key.len() + kept.entry.size())
+        .sum();
+    while total + room > max {
+        let Some(oldest) = entries
+            .iter()
+            .min_by_key(|(_, kept)| kept.used_at)
+            .map(|(key, _)| key.clone())
+        else {
+            return;
+        };
+        if let Some(kept) = entries.remove(&oldest) {
+            total -= oldest.len() + kept.entry.size();
+        }
+    }
 }
 
 impl Default for ResponseCache {
@@ -132,6 +180,7 @@ impl ResponseCache {
         Self {
             min_age,
             entries: Mutex::new(HashMap::new()),
+            building: Semaphore::new(BUILDING),
         }
     }
 
@@ -139,6 +188,21 @@ impl ResponseCache {
     /// and whoever changed it expects to see it at once.
     pub fn clear(&self) {
         self.entries.lock().expect("not poisoned").clear();
+    }
+
+    /// The answer kept for `key`, if it still holds.
+    fn kept(&self, key: &str, fingerprint: &str) -> Option<Arc<Entry>> {
+        self.entries
+            .lock()
+            .expect("not poisoned")
+            .get_mut(key)
+            .filter(|kept| {
+                kept.built_for == fingerprint || kept.entry.built_at.elapsed() < self.min_age
+            })
+            .map(|kept| {
+                kept.used_at = Instant::now();
+                kept.entry.clone()
+            })
     }
 
     /// Answers `key` from the cache if the database has not changed since it
@@ -186,25 +250,27 @@ impl ResponseCache {
             return Ok((StatusCode::NOT_MODIFIED, headers).into_response());
         }
 
-        let cached = self
-            .entries
-            .lock()
-            .expect("not poisoned")
-            .get(&key)
-            .filter(|(built_for, entry)| {
-                *built_for == fingerprint || entry.built_at.elapsed() < self.min_age
-            })
-            .map(|(_, entry)| entry.clone());
-        let entry = match cached {
+        if let Some(entry) = self.kept(&key, &fingerprint) {
+            return Ok(entry.respond(request));
+        }
+        let _turn = self.building.acquire().await.expect("never closed");
+        // Another may have built it while this one waited its turn.
+        let entry = match self.kept(&key, &fingerprint) {
             Some(entry) => entry,
             None => {
                 let json = build().await?;
                 let entry = Arc::new(Entry::new(json, &tag));
                 let mut entries = self.entries.lock().expect("not poisoned");
-                if entries.len() >= MAX_ENTRIES {
-                    entries.clear();
-                }
-                entries.insert(key, (fingerprint, entry.clone()));
+                entries.remove(&key);
+                make_room(&mut entries, key.len() + entry.size(), MAX_BYTES);
+                entries.insert(
+                    key,
+                    Kept {
+                        built_for: fingerprint,
+                        used_at: Instant::now(),
+                        entry: entry.clone(),
+                    },
+                );
                 entry
             }
         };
@@ -237,6 +303,46 @@ mod tests {
         assert!(!accepts_gzip(&headers(&[("accept-encoding", "gzip;q=0")])));
         assert!(!accepts_gzip(&headers(&[("accept-encoding", "identity")])));
         assert!(!accepts_gzip(&HeaderMap::new()));
+    }
+
+    #[tokio::test]
+    async fn an_answer_is_the_same_with_gzip_or_without() {
+        let json = br#"{"nodes":[1,2,3]}"#.to_vec();
+        let entry = Entry::new(json.clone(), "abc");
+        let plain = entry.respond(&HeaderMap::new());
+        assert!(!plain.headers().contains_key(CONTENT_ENCODING));
+        let body = axum::body::to_bytes(plain.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        assert_eq!(body, json);
+        let gzipped = entry.respond(&headers(&[("accept-encoding", "gzip")]));
+        assert_eq!(gzipped.headers()[CONTENT_ENCODING], "gzip");
+    }
+
+    #[test]
+    fn the_answers_not_asked_for_the_longest_make_room() {
+        let start = Instant::now();
+        let mut entries = HashMap::new();
+        for (key, asked) in [("a", 3), ("b", 1), ("c", 2)] {
+            entries.insert(
+                key.to_string(),
+                Kept {
+                    built_for: String::new(),
+                    used_at: start + Duration::from_secs(asked),
+                    entry: Arc::new(Entry::new(b"{}".to_vec(), key)),
+                },
+            );
+        }
+        let one = 1 + entries["a"].entry.size();
+        make_room(&mut entries, one, 4 * one);
+        assert_eq!(entries.len(), 3);
+        make_room(&mut entries, one, 3 * one);
+        assert!(!entries.contains_key("b"));
+        make_room(&mut entries, one, 2 * one);
+        assert_eq!(entries.keys().collect::<Vec<_>>(), ["a"]);
+        // One larger than all the room is kept alone.
+        make_room(&mut entries, 9 * one, 3 * one);
+        assert!(entries.is_empty());
     }
 
     #[test]
