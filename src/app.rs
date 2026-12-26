@@ -8,7 +8,7 @@ use crate::config::Config;
 use crate::notify::{Notice, Notifier};
 use crate::term::Style;
 use crate::web::{self, AppState};
-use crate::{admin, db, import};
+use crate::{admin, db};
 use anyhow::{Context, Result, bail};
 use std::time::Duration;
 use tokio::net::TcpListener;
@@ -139,36 +139,6 @@ pub async fn collect(config: Config) -> Result<()> {
     }
     if report.failed > 0 {
         println!("`meshview-planet instance list` tells why those that did not answer failed");
-    }
-    Ok(())
-}
-
-/// Seeds the list from another site, and exit.
-pub async fn import(config: Config, source: &str) -> Result<()> {
-    let pool = db::open(&config.database.path).await?;
-    let collector = Collector::new(pool.clone(), config.collector.clone())?;
-    let result = import::import(
-        &pool,
-        collector.client(),
-        source,
-        config.collector.allow_private_addresses,
-        unix_now(),
-    )
-    .await;
-    db::close(pool).await;
-    let imported = result?;
-    println!(
-        "{} instances added, {} already there, {} left out",
-        imported.added,
-        imported.already_there,
-        imported.unknown.len()
-    );
-    for url in &imported.unknown {
-        println!("left out, with no area known for it: {url}");
-    }
-    match &imported.history_error {
-        None => println!("{} days of history added", imported.days),
-        Some(error) => println!("the history was not imported: {error}"),
     }
     Ok(())
 }

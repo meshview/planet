@@ -59,4 +59,4 @@ New clients should use `/api/v1`, which says more and is documented.
 | CORS | None on `/api/instances` | Every `GET` may be read from any page. |
 | Caching | None | Every `GET` carries an `ETag`; asked again with `If-None-Match`, an unchanged answer is a 304. Answers are gzipped for clients that accept it. |
 | Errors | Plain text | JSON, `{"error": "...", "code": "..."}`. |
-| Daily history | From its own collection | From the first day of collection here, and whatever an import brings. |
+| Daily history | From its own collection | From the first day of collection here. |

@@ -14,7 +14,6 @@ the integration tests under `tests/` can reach the pieces.
 | `src/meshview.rs` | Reading an instance: its `/version` and its nodes, from either API. |
 | `src/collector.rs` | The collection rounds and the cleanup. |
 | `src/submit.rs` | Adding an instance from the web, and the limit per address. |
-| `src/import.rs` | Seeding the list and its history from another site, and the areas of its instances. |
 | `src/admin.rs` | The `instance` and `areas` commands: managing instances from the command line. |
 | `src/term.rs` | Colour for what the commands print, and how long ago things were. |
 | `src/areas.rs` | The closed list of areas, from `assets/areas.json`. |
@@ -47,7 +46,6 @@ Some tests hold things that are easy to let slip:
 - Every piece of the API reference is in `assets/api-lang/es.json`, and nothing
   else is. When one fails it prints what is missing as JSON, to translate and
   add.
-- Every instance the import knows is in a real area, with its URL normalised.
 
 The pre-commit hook in `.githooks/` runs rustfmt and clippy; turn it on once
 per clone with `git config core.hooksPath .githooks`.

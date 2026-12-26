@@ -39,12 +39,6 @@ enum Command {
     Run,
     /// Collect from every instance once, and exit.
     Collect,
-    /// Add the instances another site lists, with their history, and exit.
-    Import {
-        /// Where to read the list from, the site's /api/instances; the history
-        /// is read beside it, from /api/histogram.
-        source: String,
-    },
     /// Create the database or bring its schema up to date, and exit.
     Migrate,
     /// List the countries to choose from or, given one (by code or name), its
@@ -143,7 +137,6 @@ async fn main() -> Result<()> {
     match cli.command {
         Command::Run => app::run(config).await,
         Command::Collect => app::collect(config).await,
-        Command::Import { source } => app::import(config, &source).await,
         Command::Migrate => app::migrate(config).await,
         Command::Notify => app::notify(config).await,
         Command::Areas { country } => {

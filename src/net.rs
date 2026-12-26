@@ -331,8 +331,7 @@ fn error_chain(error: &dyn std::error::Error) -> String {
     text
 }
 
-/// Checks a URL the way a submission is, for the import, which takes them from
-/// another server.
+/// Checks a URL the way a submission is, for the commands.
 pub fn check_url(input: &str, allow_private: bool) -> Result<String> {
     match normalise_url(input, allow_private) {
         Ok(url) => Ok(url),
