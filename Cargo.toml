@@ -1,7 +1,7 @@
 [package]
 name = "meshview-planet"
 description = "A world map of the nodes every Meshview instance sees"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 # Meshview is AGPL-3.0, and so is this.
 license = "AGPL-3.0-or-later"
